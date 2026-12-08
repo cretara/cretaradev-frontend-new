@@ -1,48 +1,46 @@
 "use client";
 import Image from "next/image";
 import Link from "next/link";
-import { SetStateAction, useEffect, useState } from "react";
+import { SetStateAction, useEffect, useState, useSyncExternalStore } from "react";
 import { useTheme } from "next-themes";
 import ThemeToggler from "./ThemeToggler";
 import menuData from "./menuData";
 
+const noopSubscribe = () => () => {};
+
 const Header = () => {
   // Navbar toggle
   const [navbarOpen, setNavbarOpen] = useState(false);
-  const [mounted, setMounted] = useState(false);
-  const [imageSrc, setImageSrc] = useState("/images/logo.png");
+  // true only after hydration; false on server and first client render
+  const mounted = useSyncExternalStore(
+    noopSubscribe,
+    () => true,
+    () => false,
+  );
   const { theme } = useTheme();
+  const imageSrc =
+    theme === "dark" ? "/images/logo-dark.png" : "/images/logo-light.png";
 
   const navbarToggleHandler = () => {
     setNavbarOpen(!navbarOpen);
   };
 
   // Sticky Navbar
-  const [sticky, setSticky] = useState(false);
-
-  const handleStickyNavbar = () => {
-    if (globalThis.window !== undefined && globalThis.window.scrollY >= 80) {
-      setSticky(true);
-    } else {
-      setSticky(false);
-    }
-  };
+  const [sticky, setSticky] = useState(
+    () =>
+      globalThis.window !== undefined && globalThis.window.scrollY >= 80,
+  );
 
   useEffect(() => {
-    setMounted(true);
-    handleStickyNavbar();
+    const handleStickyNavbar = () => {
+      setSticky(globalThis.window.scrollY >= 80);
+    };
     globalThis.window.addEventListener("scroll", handleStickyNavbar, {
       passive: true,
     });
     return () =>
       globalThis.window.removeEventListener("scroll", handleStickyNavbar);
   }, []);
-
-  useEffect(() => {
-    setImageSrc(
-      theme === "dark" ? "/images/logo-dark.png" : "/images/logo-light.png",
-    );
-  }, [theme]);
 
   const [openIndex, setOpenIndex] = useState(-1);
   const handleSubmenu = (index: SetStateAction<number>) => {
@@ -87,7 +85,7 @@ const Header = () => {
             >
               <nav className="navbar w-full">
                 <ul className="flex w-full items-center justify-end space-x-0 lg:space-x-6">
-                  {menuData.map((menuItem, index) => (
+                  {menuData.map((menuItem) => (
                     <li key={menuItem.id} className="flex-1 basis-0 text-center">
                       {menuItem.path ? (
                         <Link 
@@ -156,6 +154,7 @@ const Header = () => {
                           <Link
                             href={menuItem.path}
                             data-testid={`mobile-nav-link-${menuItem.title.toLowerCase().replace(/\s+/g, "-")}`}
+                            onClick={() => setNavbarOpen(false)}
                             className={`w-full block text-center py-2 text-base text-gray-900 group-hover:text-primary dark:text-white lg:block lg:py-6 lg:px-0`}
                           >
                             {menuItem.title}
