@@ -2,8 +2,7 @@ import Link from 'next/link';
 import { Credential } from "@/types/credential";
 import Image from "next/image";
 
-const toTestId = (value: string) =>
-  value.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+import { toTestId } from "@/lib/testId";
 
 const Credentials = () => {
   const cretaraCredentials: Credential[] = [

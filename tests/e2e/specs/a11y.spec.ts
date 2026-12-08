@@ -4,7 +4,7 @@ import { HomePagePO } from "../pages/HomePagePO";
 import { AboutPagePO } from "../pages/AboutPagePO";
 
 const scan = (page: import("@playwright/test").Page) =>
-  new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa"]).analyze();
+  new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa"]).analyze();
 
 test.describe("Accessibility", () => {
   test("homepage has no WCAG A/AA violations", async ({ page }) => {

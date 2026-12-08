@@ -58,7 +58,10 @@ export default defineConfig({
   webServer: {
     // Production build avoids the Tailwind v4 dev-mode JIT resolve race that
     // flakes under parallel worker cold-start. CSS is compiled once at build.
-    command: "npm run build && npm run start -- --hostname 127.0.0.1 --port 3000",
+    // In CI the workflow builds in a dedicated step, so only start the server here.
+    command: process.env.CI
+      ? "npm run start -- --hostname 127.0.0.1 --port 3000"
+      : "npm run build && npm run start -- --hostname 127.0.0.1 --port 3000",
     url: baseURL,
     reuseExistingServer: !process.env.CI,
     // Covers `npm run build` (≈6 min on the local dev machine) + server start

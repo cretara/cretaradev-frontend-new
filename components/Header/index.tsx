@@ -5,6 +5,7 @@ import { SetStateAction, useEffect, useState, useSyncExternalStore } from "react
 import { useTheme } from "next-themes";
 import ThemeToggler from "./ThemeToggler";
 import menuData from "./menuData";
+import { toTestId } from "@/lib/testId";
 
 const noopSubscribe = () => () => {};
 
@@ -90,7 +91,7 @@ const Header = () => {
                       {menuItem.path ? (
                         <Link 
                           href={menuItem.path}
-                          data-testid={`nav-link-${menuItem.title.toLowerCase().replace(/\s+/g, "-")}`}
+                          data-testid={`nav-link-${toTestId(menuItem.title)}`}
                           className={`w-full block text-center py-2 text-base text-gray-900 group-hover:text-primary dark:text-white lg:block lg:py-6 lg:px-0`}
                         >
                           {menuItem.title}
@@ -153,7 +154,7 @@ const Header = () => {
                         {menuItem.path ? (
                           <Link
                             href={menuItem.path}
-                            data-testid={`mobile-nav-link-${menuItem.title.toLowerCase().replace(/\s+/g, "-")}`}
+                            data-testid={`mobile-nav-link-${toTestId(menuItem.title)}`}
                             onClick={() => setNavbarOpen(false)}
                             className={`w-full block text-center py-2 text-base text-gray-900 group-hover:text-primary dark:text-white lg:block lg:py-6 lg:px-0`}
                           >

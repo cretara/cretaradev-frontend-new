@@ -5,21 +5,22 @@ import { test as base, expect } from "@playwright/test";
  * this app and must NOT fail a test. Keep this list tight — every entry is a
  * blind spot. Main source of noise is the external Credly badge CDN.
  */
-const ERROR_ALLOWLIST = [
-  // External Credly badge images (next/image without width/height + remote CDN)
-  "images.credly.com",
-  "Failed to load resource",
-  // Next.js dev-mode hydration warnings
-  "hydrat",
-  "Warning:",
-  // Favicon / misc dev 404s
-  "favicon",
-];
+/** Hosts whose failing sub-resources are tolerated (external Credly badge CDN). */
+const ALLOWED_RESOURCE_HOSTS = ["images.credly.com"];
 
-const isAllowed = (message: string) =>
-  ERROR_ALLOWLIST.some((needle) =>
-    message.toLowerCase().includes(needle.toLowerCase()),
-  );
+const isAllowedMessage = (message: string) =>
+  message.toLowerCase().includes("images.credly.com");
+
+/**
+ * Browser "Failed to load resource" messages do not include the URL in the text,
+ * so the failing request's location is checked instead.
+ */
+const isAllowedConsoleError = (msg: { text(): string; location(): { url: string } }) => {
+  if (isAllowedMessage(msg.text())) return true;
+  if (!msg.text().includes("Failed to load resource")) return false;
+  const { url } = msg.location();
+  return ALLOWED_RESOURCE_HOSTS.some((host) => url.includes(host));
+};
 
 /**
  * Extends the base test with a console.error / pageerror trap. Any uncaught
@@ -33,13 +34,12 @@ export const test = base.extend<{ errorGuard: void }>({
 
       page.on("pageerror", (error) => {
         const message = error.message ?? String(error);
-        if (!isAllowed(message)) errors.push(`pageerror: ${message}`);
+        if (!isAllowedMessage(message)) errors.push(`pageerror: ${message}`);
       });
 
       page.on("console", (msg) => {
         if (msg.type() !== "error") return;
-        const message = msg.text();
-        if (!isAllowed(message)) errors.push(`console.error: ${message}`);
+        if (!isAllowedConsoleError(msg)) errors.push(`console.error: ${msg.text()}`);
       });
 
       await use();

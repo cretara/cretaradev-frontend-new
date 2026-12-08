@@ -1,6 +1,7 @@
 "use client";
 
 import { skillCategories } from "@/app/constants/skill-categories";
+import { toTestId } from "@/lib/testId";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 const Skills = () => {
@@ -11,10 +12,6 @@ const Skills = () => {
     {},
   );
   const rafIds = useRef<Record<string, number>>({});
-
-  const toTestId = useCallback((value: string) => {
-    return value.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-  }, []);
 
   const animateSkill = useCallback(
     (id: string, target: number, duration = 1200, startDelay = 0) => {
