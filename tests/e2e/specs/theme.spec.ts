@@ -1,40 +1,45 @@
-import { expect, test } from "../fixtures/test";
+import { expect, type Page, test } from "../fixtures/test";
 import { HomePagePO } from "../pages/HomePagePO";
 
-const htmlClass = async (page: import("@playwright/test").Page) =>
-  (await page.locator("html").getAttribute("class")) ?? "";
+// Pin the OS scheme so the initial (system) theme is deterministic everywhere.
+test.use({ colorScheme: "light" });
+
+async function htmlHasClass(page: Page, name: string): Promise<boolean> {
+  const classes = (await page.locator("html").getAttribute("class")) ?? "";
+  return classes.split(/\s+/).includes(name);
+}
 
 test.describe("Theme toggle", () => {
   test("switches between light and dark", async ({ page }) => {
     const home = new HomePagePO(page);
     await home.gotoHome();
-    await home.header.waitThemeToggleReady();
 
-    const initialClass = await htmlClass(page);
+    await expect.poll(() => htmlHasClass(page, "light")).toBe(true);
+
     await home.header.toggleTheme();
+    await expect.poll(() => htmlHasClass(page, "dark")).toBe(true);
+    expect(await htmlHasClass(page, "light")).toBe(false);
 
-    await expect.poll(() => htmlClass(page)).not.toBe(initialClass);
+    await home.header.toggleTheme();
+    await expect.poll(() => htmlHasClass(page, "light")).toBe(true);
+    expect(await htmlHasClass(page, "dark")).toBe(false);
   });
 
   test("persists chosen theme across reload", async ({ page }) => {
     const home = new HomePagePO(page);
     await home.gotoHome();
-    await home.header.waitThemeToggleReady();
 
     await home.header.toggleTheme();
 
-    // next-themes writes the resolved choice to storageKey "cretaradev-theme"
-    const stored = await page.evaluate(() =>
-      localStorage.getItem("cretaradev-theme"),
-    );
-    expect(stored === "dark" || stored === "light").toBe(true);
-    const isDark = stored === "dark";
+    // next-themes writes the choice to storageKey "cretaradev-theme"
+    await expect
+      .poll(() => page.evaluate(() => localStorage.getItem("cretaradev-theme")))
+      .toBe("dark");
 
     await page.reload();
     await home.waitForAppReady();
 
-    await expect
-      .poll(() => htmlClass(page))
-      .toContain(isDark ? "dark" : "light");
+    await expect.poll(() => htmlHasClass(page, "dark")).toBe(true);
+    expect(await htmlHasClass(page, "light")).toBe(false);
   });
 });

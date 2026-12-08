@@ -9,7 +9,7 @@ test.describe("Route smoke", () => {
     await home.gotoHome();
     await home.expectHeroVisible();
     await home.expectMainSectionsVisible();
-    await home.footer.expectSocialLinksVisible();
+    await home.footer.expectSocialLinksVisibleAndSafe();
   });
 
   test("about route render", async ({ page }) => {

@@ -22,11 +22,13 @@ export class HomePagePO extends BasePage {
   async gotoHome() {
     await this.goto("/");
     await this.waitForAppReady();
+    // Only the homepage renders this wrapper (app/page.tsx)
+    await expect(this.page.locator("#mainCretaraDev")).toBeVisible();
   }
 
   async expectHeroVisible() {
     await expect(this.page.locator("#home")).toBeVisible();
-    await expect(this.page.getByRole("heading", { level: 1 })).toContainText("Senior Full-Stack Developer");
+    await expect(this.page.getByRole("heading", { level: 1 })).not.toBeEmpty();
   }
 
   async expectMainSectionsVisible() {

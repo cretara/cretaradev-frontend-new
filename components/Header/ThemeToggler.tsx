@@ -1,5 +1,7 @@
 import { useTheme } from "next-themes";
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
+
+const noopSubscribe = () => () => {};
 
 export function getPrefersColorScheme(): "dark" | "light" | "no-preference" {
   if (
@@ -22,11 +24,12 @@ export function getPrefersColorScheme(): "dark" | "light" | "no-preference" {
 
 const ThemeToggler = () => {
   const { theme, setTheme, resolvedTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
+  // true only after hydration; false on server and first client render
+  const mounted = useSyncExternalStore(
+    noopSubscribe,
+    () => true,
+    () => false,
+  );
 
   if (!mounted) {
     return (
@@ -65,6 +68,7 @@ const ThemeToggler = () => {
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
           className="h-5 w-5 md:h-6 md:w-6 transition-transform duration-300 hover:rotate-12"
+          aria-hidden="true"          
         >
           {/* Sun icon */}
           <circle
@@ -90,6 +94,7 @@ const ThemeToggler = () => {
           viewBox="0 0 23 23"
           className="h-5 w-5 md:h-6 md:w-6 transition-transform duration-300 hover:-rotate-12"
           fill="none"
+          aria-hidden="true"          
         >
           {/* Moon icon */}
           <path

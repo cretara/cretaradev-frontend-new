@@ -23,7 +23,7 @@ npx playwright test tests/e2e/specs/smoke.spec.ts -g "test name"
 npx playwright test --project=chromium-desktop   # one project only
 ```
 
-**CRITICAL — terminal**: Never run `npm` via PowerShell. Use the native Windows terminal (cmd/bash) for npm commands — required for compatibility/performance in this project.
+**Terminal**: Never run `npm` via PowerShell; use a native shell (cmd/bash/zsh).
 
 ## Architecture
 
@@ -43,17 +43,16 @@ Next.js App Router portfolio site for `cretara.dev`. React 19, TypeScript, `next
 ## Conventions
 
 - Import via the `@/` alias from repo root (`tsconfig.json` maps `@/*` → `./*`). Use it instead of long relative paths.
-- Server/client boundaries: interactive pieces (`Header`, `ThemeToggler`, `Skills`, `ScrollToTop`, `Contact`) are `"use client"`; content sections stay server components.
+- Server/client boundaries: interactive pieces (`Header`, `Skills`, `ScrollToTop`, `Contact`) are `"use client"` (`ThemeToggler` runs client-side because `Header` imports it); content sections stay server components.
 - Dark mode is class-based and centralized: `app/providers.tsx` configures `next-themes` with `attribute="class"` and storage key `cretaradev-theme`. Components use `dark:` variants + shared CSS vars.
 - `app/globals.css` is part of the design system, not just resets — defines shared color vars and utility classes (`bg-gray-light`, `bg-bg-color-dark`, `text-body-color`, `shadow-one/two/three`). Check it before replacing those classes.
 - `components/Skills/index.tsx` is data-driven + animation-driven: reads percentages from `skill-categories.ts`, animates with `requestAnimationFrame` after an `IntersectionObserver` trigger.
-- `next.config.js` allows remote HTTPS images broadly — required for external Credly badge images in the credentials section.
+- `next.config.js` allows remote HTTPS images only from `images.credly.com` (Credly badges in the credentials section) and `cretara.dev`. Add new external image hosts to `remotePatterns`.
 
 ## E2E Testing
 
 - Playwright (`@playwright/test`). Specs in `tests/e2e/specs/`, Page Object Model under `tests/e2e/pages/` and `tests/e2e/components/`.
-- Two projects: `chromium-desktop` (Desktop Chrome) and `chromium-mobile` (Pixel 7). Scope: routes `/` and `/about`.
-- `playwright.config.ts` auto-starts the dev server (`webServer`) on `127.0.0.1:3000`; override base URL with `PLAYWRIGHT_BASE_URL`.
+- Five projects: `chromium-desktop` (Desktop Chrome), `chromium-mobile` (Pixel 7), `edge-desktop` (Edge profile on Chromium), `firefox-desktop`, `webkit-desktop`. Viewport-specific tests skip themselves via `test.skip(isMobile, ...)`. Scope: routes `/` and `/about`.
+- `playwright.config.ts` auto-starts a **production** server (`webServer`) on `127.0.0.1:3000` (locally `npm run build && npm run start`; in CI only `start`, since the workflow builds first). Override base URL with `PLAYWRIGHT_BASE_URL`.
 - Coverage checklist: `docs/e2e-coverage-checklist.md`.
-- CI workflow `.github/workflows/e2e-pr.yml` (on `pull_request` + `workflow_dispatch`): install → install Chromium → lint → build → e2e. Artifacts: `playwright-report` always, `test-results` on failure.
-/pl
+- CI workflow `.github/workflows/e2e-pr.yml` (on `pull_request` + `workflow_dispatch`): install deps → install Chromium/Firefox/WebKit → lint → build → e2e. Artifacts: `playwright-report` always, `test-results` on failure.

@@ -1,5 +1,7 @@
 import { expect, Locator, Page } from "@playwright/test";
 
+export type NavSection = "home" | "about" | "skills" | "experience" | "credentials";
+
 export class HeaderPO {
   readonly desktopLinkHome: Locator;
   readonly desktopLinkAbout: Locator;
@@ -21,8 +23,8 @@ export class HeaderPO {
     this.themeToggle = page.getByTestId("theme-toggle");
   }
 
-  async navigateDesktopTo(section: "home" | "about" | "skills" | "experience" | "credentials") {
-    const map: Record<string, Locator> = {
+  async navigateDesktopTo(section: NavSection) {
+    const map: Record<NavSection, Locator> = {
       home: this.desktopLinkHome,
       about: this.desktopLinkAbout,
       skills: this.desktopLinkSkills,
@@ -36,10 +38,10 @@ export class HeaderPO {
   async openMobileMenu() {
     await this.navbarToggle.click();
     await expect(this.navbarToggle).toHaveAttribute("aria-expanded", "true");
-    await expect(this.mobileMenu).toHaveClass(/visible/);
+    await expect(this.mobileMenu).toBeVisible();
   }
 
-  async navigateMobileTo(section: "home" | "about" | "skills" | "experience" | "credentials") {
+  async navigateMobileTo(section: NavSection) {
     await this.openMobileMenu();
     await this.page.getByTestId(`mobile-nav-link-${section}`).click();
   }

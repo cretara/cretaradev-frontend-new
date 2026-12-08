@@ -8,8 +8,10 @@ export class BasePage {
   }
 
   async waitForAppReady() {
-    await expect(this.page.locator("#mainCretaraDev")).toBeVisible();
     await expect(this.page.locator("header")).toBeVisible();
+    // ThemeToggler renders a skeleton until mounted, so the real button is a
+    // deterministic hydration signal (attached regardless of viewport/CSS).
+    await expect(this.page.getByTestId("theme-toggle")).toBeAttached();
   }
 
   async expectSectionVisible(sectionId: string) {

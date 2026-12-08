@@ -52,6 +52,9 @@ jobs:
           restore-keys: |
             nextjs-${{ runner.os }}-${{ hashFiles('package-lock.json') }}-
 
+      - name: Lint
+        run: npm run lint
+
       - name: Build
         run: npm run build
 

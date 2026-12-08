@@ -8,6 +8,8 @@ export default defineConfig({
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 2 : 0,
+  // A test that only passes on retry is reported as a failure in CI, not hidden
+  failOnFlakyTests: !!process.env.CI,
   workers: process.env.CI ? 2 : undefined,
   timeout: 30_000,
   expect: {
@@ -25,14 +27,12 @@ export default defineConfig({
   projects: [
     {
       name: "chromium-desktop",
-      grepInvert: /mobile anchor/,
       use: {
         ...devices["Desktop Chrome"],
       },
     },
     {
       name: "chromium-mobile",
-      grepInvert: /desktop anchor/,
       use: {
         ...devices["Pixel 7"],
       },
@@ -40,21 +40,18 @@ export default defineConfig({
     {
       // Edge device profile on the Chromium engine (no msedge channel needed in CI)
       name: "edge-desktop",
-      grepInvert: /mobile anchor/,
       use: {
         ...devices["Desktop Edge"],
       },
     },
     {
       name: "firefox-desktop",
-      grepInvert: /mobile anchor/,
       use: {
         ...devices["Desktop Firefox"],
       },
     },
     {
       name: "webkit-desktop",
-      grepInvert: /mobile anchor/,
       use: {
         ...devices["Desktop Safari"],
       },

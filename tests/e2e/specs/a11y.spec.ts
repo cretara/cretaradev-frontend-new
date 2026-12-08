@@ -1,10 +1,13 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test } from "../fixtures/test";
+import { expect, type Page, test } from "../fixtures/test";
 import { HomePagePO } from "../pages/HomePagePO";
 import { AboutPagePO } from "../pages/AboutPagePO";
 
-const scan = (page: import("@playwright/test").Page) =>
-  new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa"]).analyze();
+function scan(page: Page): ReturnType<AxeBuilder["analyze"]> {
+  return new AxeBuilder({ page })
+    .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
+    .analyze();
+}
 
 test.describe("Accessibility", () => {
   test("homepage has no WCAG A/AA violations", async ({ page }) => {
@@ -25,7 +28,7 @@ test.describe("Accessibility", () => {
     expect(results.violations).toEqual([]);
   });
 
-  test("landmarks and headings present", async ({ page }) => {
+  test("header, footer and h1 are present", async ({ page }) => {
     const home = new HomePagePO(page);
     await home.gotoHome();
 
@@ -34,21 +37,30 @@ test.describe("Accessibility", () => {
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
   });
 
-  test("theme toggle is keyboard focusable", async ({ page }) => {
+  test("theme toggle is operable with the keyboard", async ({ page }) => {
     const home = new HomePagePO(page);
     await home.gotoHome();
-    await home.header.waitThemeToggleReady();
+
+    const html = page.locator("html");
+    const before = (await html.getAttribute("class")) ?? "";
 
     await home.header.themeToggle.focus();
     await expect(home.header.themeToggle).toBeFocused();
+    await page.keyboard.press("Enter");
+
+    await expect.poll(async () => (await html.getAttribute("class")) ?? "").not.toBe(before);
   });
 
-  test("scroll-to-top appears and is focusable", async ({ page }) => {
+  test("scroll-to-top is keyboard operable", async ({ page }) => {
     const home = new HomePagePO(page);
     await home.gotoHome();
     await home.expectScrollToTopVisibleAfterScroll();
 
-    await page.getByTestId("scroll-to-top").focus();
-    await expect(page.getByTestId("scroll-to-top")).toBeFocused();
+    const button = page.getByTestId("scroll-to-top");
+    await button.focus();
+    await expect(button).toBeFocused();
+    await page.keyboard.press("Enter");
+
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBeLessThan(5);
   });
 });

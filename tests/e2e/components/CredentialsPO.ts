@@ -8,8 +8,9 @@ export class CredentialsPO {
   }
 
   async expectAtLeastOneCard() {
-    await expect(this.page.getByTestId(/^credential-card-/).first()).toBeVisible();
-    expect(await this.page.getByTestId(/^credential-card-/).count()).toBeGreaterThan(0);
+    const cards = this.page.getByTestId(/^credential-card-/);
+    await expect(cards).not.toHaveCount(0);
+    await expect(cards.first()).toBeVisible();
   }
 
   /**
@@ -18,13 +19,15 @@ export class CredentialsPO {
    */
   async expectAllExternalLinksSafe() {
     const links = this.page.getByTestId(/^credential-link-/);
+    await expect(links).not.toHaveCount(0);
     const count = await links.count();
-    expect(count).toBeGreaterThan(0);
 
-    for (let i = 0; i < count; i++) {
+    await Promise.all(Array.from({ length: count }, (_, i) => {
       const link = links.nth(i);
-      await expect(link).toHaveAttribute("target", "_blank");
-      await expect(link).toHaveAttribute("rel", /noopener/);
-    }
+      return Promise.all([
+        expect(link).toHaveAttribute("target", "_blank"),
+        expect(link).toHaveAttribute("rel", /noopener/),
+      ]);
+    }));
   }
 }
