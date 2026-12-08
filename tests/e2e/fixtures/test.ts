@@ -5,8 +5,13 @@ import { test as base, expect } from "@playwright/test";
  * this app and must NOT fail a test. Keep this list tight — every entry is a
  * blind spot. Main source of noise is the external Credly badge CDN.
  */
-/** Hosts whose failing sub-resources are tolerated (external Credly badge CDN). */
-const ALLOWED_RESOURCE_HOSTS = ["images.credly.com"];
+/**
+ * Failing sub-resources that are tolerated, matched against the request URL:
+ * - images.credly.com: external Credly badge CDN
+ * - /_vercel/insights/: Vercel Web Analytics script, served only on Vercel
+ *   (`@vercel/analytics`), so it 404s under a local or CI `next start`
+ */
+const ALLOWED_RESOURCE_URL_PARTS = ["images.credly.com", "/_vercel/insights/"];
 
 const isAllowedMessage = (message: string) =>
   message.toLowerCase().includes("images.credly.com");
@@ -19,7 +24,7 @@ const isAllowedConsoleError = (msg: { text(): string; location(): { url: string 
   if (isAllowedMessage(msg.text())) return true;
   if (!msg.text().includes("Failed to load resource")) return false;
   const { url } = msg.location();
-  return ALLOWED_RESOURCE_HOSTS.some((host) => url.includes(host));
+  return ALLOWED_RESOURCE_URL_PARTS.some((part) => url.includes(part));
 };
 
 /**
