@@ -15,7 +15,7 @@ const Portfolio = () => {
       <div className="container">
         <div className="-mx-4 flex flex-wrap">
           <div className="w-full px-4">
-            <div className="mx-auto mb-12 max-w-[510px] text-center lg:mb-20">
+            <div className="mx-auto mb-12 max-w-127.5 text-center lg:mb-20">
               <span className="mb-2 block text-lg font-semibold text-primary">
                 My Work
               </span>
@@ -23,7 +23,7 @@ const Portfolio = () => {
                 Featured Projects
               </h2>
               <p className="text-base font-medium leading-relaxed text-gray-600 dark:text-gray-300">
-                A showcase of innovative solutions I've developed for various industries and client needs.
+                A showcase of innovative solutions I&apos;ve developed for various industries and client needs.
               </p>
             </div>
           </div>
@@ -55,7 +55,7 @@ const Portfolio = () => {
                     alt={project.title}
                     width={400}
                     height={250}
-                    className="h-[250px] w-full object-cover"
+                    className="h-62.5 w-full object-cover"
                   />
                   <div className="absolute inset-0 bg-black bg-opacity-30 opacity-0 transition-opacity duration-300 hover:opacity-100">
                     <div className="flex h-full items-center justify-center space-x-4">
@@ -64,7 +64,7 @@ const Portfolio = () => {
                           href={project.link}
                           className="rounded-full bg-primary p-3 text-white transition-transform hover:scale-110"
                         >
-                          <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 20 20">
+                          <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
                             <path fillRule="evenodd" d="M12.586 4.586a2 2 0 112.828 2.828l-3 3a2 2 0 01-2.828 0 1 1 0 00-1.414 1.414 4 4 0 005.656 0l3-3a4 4 0 00-5.656-5.656l-1.5 1.5a1 1 0 101.414 1.414l1.5-1.5zm-5 5a2 2 0 012.828 0 1 1 0 101.414-1.414 4 4 0 00-5.656 0l-3 3a4 4 0 105.656 5.656l1.5-1.5a1 1 0 10-1.414-1.414l-1.5 1.5a2 2 0 11-2.828-2.828l3-3z" clipRule="evenodd" />
                           </svg>
                         </a>

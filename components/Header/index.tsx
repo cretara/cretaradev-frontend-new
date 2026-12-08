@@ -1,48 +1,58 @@
 "use client";
 import Image from "next/image";
 import Link from "next/link";
-import { SetStateAction, useEffect, useState } from "react";
-import { useTheme } from "next-themes";
+import { SetStateAction, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import ThemeToggler from "./ThemeToggler";
 import menuData from "./menuData";
+import { toTestId } from "@/lib/testId";
+
+const noopSubscribe = () => () => {};
 
 const Header = () => {
   // Navbar toggle
   const [navbarOpen, setNavbarOpen] = useState(false);
-  const [mounted, setMounted] = useState(false);
-  const [imageSrc, setImageSrc] = useState("/images/logo.png");
-  const { theme } = useTheme();
+  // true only after hydration; false on server and first client render
+  const mounted = useSyncExternalStore(
+    noopSubscribe,
+    () => true,
+    () => false,
+  );
+
+  const toggleRef = useRef<HTMLButtonElement>(null);
 
   const navbarToggleHandler = () => {
     setNavbarOpen(!navbarOpen);
   };
 
-  // Sticky Navbar
-  const [sticky, setSticky] = useState(false);
+  // Escape closes the open mobile menu and returns focus to its toggle
+  useEffect(() => {
+    if (!navbarOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      setNavbarOpen(false);
+      toggleRef.current?.focus();
+    };
+    globalThis.window.addEventListener("keydown", onKeyDown);
+    return () => globalThis.window.removeEventListener("keydown", onKeyDown);
+  }, [navbarOpen]);
 
-  const handleStickyNavbar = () => {
-    if (globalThis.window !== undefined && globalThis.window.scrollY >= 80) {
-      setSticky(true);
-    } else {
-      setSticky(false);
-    }
-  };
+  // Sticky Navbar. The initial value reads window on the client only, so it can
+  // differ from the server HTML; the `mounted && sticky` gate below hides that.
+  const [sticky, setSticky] = useState(
+    () =>
+      globalThis.window !== undefined && globalThis.window.scrollY >= 80,
+  );
 
   useEffect(() => {
-    setMounted(true);
-    handleStickyNavbar();
+    const handleStickyNavbar = () => {
+      setSticky(globalThis.window.scrollY >= 80);
+    };
     globalThis.window.addEventListener("scroll", handleStickyNavbar, {
       passive: true,
     });
     return () =>
       globalThis.window.removeEventListener("scroll", handleStickyNavbar);
   }, []);
-
-  useEffect(() => {
-    setImageSrc(
-      theme === "dark" ? "/images/logo-dark.png" : "/images/logo-light.png",
-    );
-  }, [theme]);
 
   const [openIndex, setOpenIndex] = useState(-1);
   const handleSubmenu = (index: SetStateAction<number>) => {
@@ -72,13 +82,20 @@ const Header = () => {
                 href="/"
                 className={`header-logo block w-full ${logoClasses}`}
               >
+                {/* Both logos ship in the HTML; CSS picks one, so there is no theme flash */}
                 <Image
-                  src={imageSrc}
+                  src="/images/logo-light.png"
                   alt="logo"
                   width={224}
                   height={56}
-                  className="object-fit lg:w-full"
-                  suppressHydrationWarning={true}
+                  className="object-fit lg:w-full dark:hidden"
+                />
+                <Image
+                  src="/images/logo-dark.png"
+                  alt="logo"
+                  width={224}
+                  height={56}
+                  className="object-fit lg:w-full hidden dark:block"
                 />
               </Link>
             </div>
@@ -87,11 +104,12 @@ const Header = () => {
             >
               <nav className="navbar w-full">
                 <ul className="flex w-full items-center justify-end space-x-0 lg:space-x-6">
-                  {menuData.map((menuItem, index) => (
+                  {menuData.map((menuItem) => (
                     <li key={menuItem.id} className="flex-1 basis-0 text-center">
                       {menuItem.path ? (
                         <Link 
                           href={menuItem.path}
+                          data-testid={`nav-link-${toTestId(menuItem.title)}`}
                           className={`w-full block text-center py-2 text-base text-gray-900 group-hover:text-primary dark:text-white lg:block lg:py-6 lg:px-0`}
                         >
                           {menuItem.title}
@@ -114,9 +132,13 @@ const Header = () => {
             <div className="flex w-1/6 items-center lg:hidden" id="header-menu-mobile">
               <div id="header-center-menu" className="flex w-full">
                 <button
+                  ref={toggleRef}
                   onClick={navbarToggleHandler}
                   id="navbarToggler"
+                  data-testid="navbar-toggle"
                   aria-label="Mobile Menu"
+                  aria-expanded={navbarOpen}
+                  aria-controls="navbarCollapse"
                   className="absolute right-4 top-1/2 block translate-y-[-50%] rounded-lg px-3 py-1.5 ring-primary focus:ring-2 lg:hidden cursor-pointer"
                 >
                   <span
@@ -137,6 +159,7 @@ const Header = () => {
                 </button>
                 <nav
                   id="navbarCollapse"
+                  data-testid="navbar-menu"
                   className={`navbar absolute right-0 z-30 rounded border border-gray-200 bg-white py-4 px-6 duration-300 dark:border-body-color/20 dark:bg-gray-800 lg:visible lg:static lg:w-full lg:border-none lg:bg-transparent! lg:p-0 lg:opacity-100 ${
                     navbarOpen
                       ? "visible top-full opacity-100"
@@ -152,6 +175,8 @@ const Header = () => {
                         {menuItem.path ? (
                           <Link
                             href={menuItem.path}
+                            data-testid={`mobile-nav-link-${toTestId(menuItem.title)}`}
+                            onClick={() => setNavbarOpen(false)}
                             className={`w-full block text-center py-2 text-base text-gray-900 group-hover:text-primary dark:text-white lg:block lg:py-6 lg:px-0`}
                           >
                             {menuItem.title}
@@ -164,7 +189,7 @@ const Header = () => {
                             >
                               {menuItem.title}
                               <span className="pl-3">
-                                <svg width="15" height="14" viewBox="0 0 15 14">
+                                <svg width="15" height="14" viewBox="0 0 15 14" aria-hidden="true">
                                   <path
                                     d="M7.81602 9.97495C7.68477 9.97495 7.57539 9.9312 7.46602 9.8437L2.43477 4.89995C2.23789 4.70308 2.23789 4.39683 2.43477 4.19995C2.63164 4.00308 2.93789 4.00308 3.13477 4.19995L7.81602 8.77183L12.4973 4.1562C12.6941 3.95933 13.0004 3.95933 13.1973 4.1562C13.3941 4.35308 13.3941 4.65933 13.1973 4.8562L8.16601 9.79995C8.05664 9.90933 7.94727 9.97495 7.81602 9.97495Z"
                                     fill="currentColor"

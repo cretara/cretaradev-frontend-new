@@ -7,6 +7,9 @@
 
 # testing
 /coverage
+/playwright-report
+/test-results
+/blob-report
 
 # next.js
 /.next/
@@ -34,3 +37,4 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 /.idea
+visual-diff
