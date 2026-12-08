@@ -38,13 +38,6 @@ export default defineConfig({
       },
     },
     {
-      // Edge device profile on the Chromium engine (no msedge channel needed in CI)
-      name: "edge-desktop",
-      use: {
-        ...devices["Desktop Edge"],
-      },
-    },
-    {
       name: "firefox-desktop",
       use: {
         ...devices["Desktop Firefox"],

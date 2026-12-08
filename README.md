@@ -17,7 +17,8 @@ Frontend for <https://cretara.dev> with [Next.js](https://nextjs.org/) project b
 
 - Framework: Playwright (`@playwright/test`).
 - Pattern: Page Object Model under `tests/e2e/pages` and `tests/e2e/components`.
-- Scope: routes `/` and `/about`, across 5 projects: desktop and mobile Chromium, Edge profile, Firefox and WebKit.
+- Scope: routes `/` and `/about`, across 4 projects: desktop and mobile Chromium, Firefox and WebKit.
+- In CI, `failOnFlakyTests` is on: a test that only passes on retry fails the run (retries still produce traces).
 - Coverage target: >= 80% critical-flow completion per page (scenario-based).
 
 Coverage checklist: see `docs/e2e-coverage-checklist.md`.

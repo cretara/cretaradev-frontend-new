@@ -68,7 +68,7 @@ const ThemeToggler = () => {
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
           className="h-5 w-5 md:h-6 md:w-6 transition-transform duration-300 hover:rotate-12"
-          aria-hidden="true"          
+          aria-hidden="true"
         >
           {/* Sun icon */}
           <circle
@@ -94,7 +94,7 @@ const ThemeToggler = () => {
           viewBox="0 0 23 23"
           className="h-5 w-5 md:h-6 md:w-6 transition-transform duration-300 hover:-rotate-12"
           fill="none"
-          aria-hidden="true"          
+          aria-hidden="true"
         >
           {/* Moon icon */}
           <path

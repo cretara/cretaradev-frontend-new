@@ -3,10 +3,20 @@ import { HomePagePO } from "../pages/HomePagePO";
 
 const sectionIds = ["home", "about", "skills", "experience", "credentials"] as const;
 
+// Layout is chosen by the viewport, not the Playwright project, so every test
+// runs on every project (the header switches to the hamburger below lg = 1024px).
+const DESKTOP_VIEWPORT = { width: 1440, height: 900 };
+const MOBILE_VIEWPORT = { width: 390, height: 844 };
+
 test.describe("Navigation", () => {
-  // Desktop-only: the nav links are hidden (lg:flex) on the mobile project.
-  test("desktop anchor navigation reaches all sections", async ({ page, isMobile }) => {
-    test.skip(isMobile, "Desktop nav links are hidden on mobile viewports");
+  test("unknown route returns 404", async ({ request }) => {
+    // Direct request: a browser navigation would log the 404 as a console error
+    const response = await request.get("/this-route-does-not-exist");
+    expect(response.status()).toBe(404);
+  });
+
+  test("desktop anchor navigation reaches all sections", async ({ page }) => {
+    await page.setViewportSize(DESKTOP_VIEWPORT);
     const home = new HomePagePO(page);
 
     await home.gotoHome();
@@ -19,18 +29,29 @@ test.describe("Navigation", () => {
     }
   });
 
-  // Mobile-only: the hamburger menu is only rendered on mobile viewports.
-  test("mobile anchor navigation works", async ({ page, isMobile }) => {
-    test.skip(!isMobile, "Mobile menu is only available on mobile viewports");
+  test("mobile anchor navigation works", async ({ page }) => {
+    await page.setViewportSize(MOBILE_VIEWPORT);
     const home = new HomePagePO(page);
     await home.gotoHome();
 
-    await home.header.navigateMobileTo("skills");
-    await expect.poll(() => new URL(page.url()).hash).toBe("#skills");
-    await expect(page.locator("#skills")).toBeInViewport();
+    for (const section of sectionIds) {
+      await home.header.navigateMobileTo(section);
+      await expect.poll(() => new URL(page.url()).hash).toBe(`#${section}`);
+      await expect(page.locator(`#${section}`)).toBeInViewport();
+      // Choosing a link closes the menu
+      await home.header.expectMobileMenuClosed();
+    }
+  });
 
-    await home.header.navigateMobileTo("credentials");
-    await expect.poll(() => new URL(page.url()).hash).toBe("#credentials");
-    await expect(page.locator("#credentials")).toBeInViewport();
+  test("mobile menu closes on Escape and refocuses the toggle", async ({ page }) => {
+    await page.setViewportSize(MOBILE_VIEWPORT);
+    const home = new HomePagePO(page);
+    await home.gotoHome();
+
+    await home.header.openMobileMenu();
+    await page.keyboard.press("Escape");
+
+    await home.header.expectMobileMenuClosed();
+    await expect(home.header.navbarToggle).toBeFocused();
   });
 });

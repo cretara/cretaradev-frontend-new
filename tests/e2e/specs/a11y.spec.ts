@@ -19,6 +19,21 @@ test.describe("Accessibility", () => {
     expect(results.violations).toEqual([]);
   });
 
+  test("homepage has no WCAG A/AA violations in dark theme", async ({ page }) => {
+    const home = new HomePagePO(page);
+    await home.gotoHome();
+    await home.header.toggleTheme();
+    await expect(page.locator("html")).toHaveClass(/\bdark\b/);
+    // Colours transition over ~300ms; scanning mid-transition yields false contrast failures
+    // (a cancelled/replaced animation rejects `finished`, which also means it is done)
+    await page.evaluate(() =>
+      Promise.all(document.getAnimations().map((a) => a.finished.catch(() => undefined))),
+    );
+
+    const results = await scan(page);
+    expect(results.violations).toEqual([]);
+  });
+
   test("about route has no WCAG A/AA violations", async ({ page }) => {
     const about = new AboutPagePO(page);
     await about.gotoAbout();

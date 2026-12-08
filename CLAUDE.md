@@ -52,7 +52,7 @@ Next.js App Router portfolio site for `cretara.dev`. React 19, TypeScript, `next
 ## E2E Testing
 
 - Playwright (`@playwright/test`). Specs in `tests/e2e/specs/`, Page Object Model under `tests/e2e/pages/` and `tests/e2e/components/`.
-- Five projects: `chromium-desktop` (Desktop Chrome), `chromium-mobile` (Pixel 7), `edge-desktop` (Edge profile on Chromium), `firefox-desktop`, `webkit-desktop`. Viewport-specific tests skip themselves via `test.skip(isMobile, ...)`. Scope: routes `/` and `/about`.
+- Four projects: `chromium-desktop` (Desktop Chrome), `chromium-mobile` (Pixel 7), `firefox-desktop`, `webkit-desktop`. Every test runs on every project; viewport-specific tests set their own viewport with `page.setViewportSize(...)` instead of skipping. Scope: routes `/` and `/about`.
 - `playwright.config.ts` auto-starts a **production** server (`webServer`) on `127.0.0.1:3000` (locally `npm run build && npm run start`; in CI only `start`, since the workflow builds first). Override base URL with `PLAYWRIGHT_BASE_URL`.
 - Coverage checklist: `docs/e2e-coverage-checklist.md`.
 - CI workflow `.github/workflows/e2e-pr.yml` (on `pull_request` + `workflow_dispatch`): install deps → install Chromium/Firefox/WebKit → lint → build → e2e. Artifacts: `playwright-report` always, `test-results` on failure.

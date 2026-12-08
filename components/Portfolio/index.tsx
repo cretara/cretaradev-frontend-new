@@ -3,35 +3,7 @@ import { Project } from "@/types/project";
 import Image from "next/image";
 
 const Portfolio = () => {
-  const projects: Project[] = [
-    {
-      id: 1,
-      title: "Government Services Portal",
-      description: "A secure digital platform for public administration services.",
-      image: "/images/portfolio/project-1.jpg",
-      category: "Government",
-      technologies: ["Next.js", "TypeScript", "PostgreSQL"],
-      link: null
-    },
-    { 
-      id: 2,
-      title: "Connected Vehicle Dashboard",
-      description: "A real-time analytics dashboard for connected automotive fleets.",
-      image: "/images/portfolio/project-2.jpg",
-      category: "Automotive",
-      technologies: ["React", "Node.js", "IoT"],
-      link: null
-    },
-    {
-      id: 3,
-      title: "Healthcare Management App",
-      description: "An accessible application for appointments and patient workflows.",
-      image: "/images/portfolio/project-3.jpg",
-      category: "Healthcare",
-      technologies: ["React Native", "Firebase", "Figma"],
-      link: null
-    },
-  ];
+  const projects: Project[] = [];
 
   const categories: string[] = ["Government", "Automotive", "Healthcare", "IoT", "Enterprise applications", "Web Application", "Mobile App"];
 

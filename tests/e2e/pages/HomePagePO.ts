@@ -4,11 +4,13 @@ import { HeaderPO } from "../components/HeaderPO";
 import { FooterPO } from "../components/FooterPO";
 import { SkillsPO } from "../components/SkillsPO";
 import { CredentialsPO } from "../components/CredentialsPO";
+import { ExperiencePO } from "../components/ExperiencePO";
 
 export class HomePagePO extends BasePage {
   readonly header: HeaderPO;
   readonly footer: FooterPO;
   readonly skills: SkillsPO;
+  readonly experience: ExperiencePO;
   readonly credentials: CredentialsPO;
 
   constructor(page: Page) {
@@ -16,6 +18,7 @@ export class HomePagePO extends BasePage {
     this.header = new HeaderPO(page);
     this.footer = new FooterPO(page);
     this.skills = new SkillsPO(page);
+    this.experience = new ExperiencePO(page);
     this.credentials = new CredentialsPO(page);
   }
 

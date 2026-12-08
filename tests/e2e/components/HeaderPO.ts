@@ -46,6 +46,11 @@ export class HeaderPO {
     await this.page.getByTestId(`mobile-nav-link-${section}`).click();
   }
 
+  async expectMobileMenuClosed() {
+    await expect(this.navbarToggle).toHaveAttribute("aria-expanded", "false");
+    await expect(this.mobileMenu).toBeHidden();
+  }
+
   async waitThemeToggleReady() {
     await expect(this.themeToggle).toBeVisible();
   }
