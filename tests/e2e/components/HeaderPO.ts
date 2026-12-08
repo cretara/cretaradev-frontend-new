@@ -35,6 +35,7 @@ export class HeaderPO {
 
   async openMobileMenu() {
     await this.navbarToggle.click();
+    await expect(this.navbarToggle).toHaveAttribute("aria-expanded", "true");
     await expect(this.mobileMenu).toHaveClass(/visible/);
   }
 

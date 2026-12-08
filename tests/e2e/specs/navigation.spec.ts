@@ -4,9 +4,9 @@ import { HomePagePO } from "../pages/HomePagePO";
 const sectionIds = ["home", "about", "skills", "experience", "credentials"] as const;
 
 test.describe("Navigation", () => {
-  test("desktop anchor navigation reaches all sections", async ({ page, isMobile }) => {
-    test.skip(isMobile, "Desktop nav links are hidden (lg:flex) on mobile viewport");
-
+  // Desktop-only: the nav links are hidden (lg:flex) on the mobile project.
+  // Project-level grepInvert in playwright.config.ts keeps this off mobile.
+  test("desktop anchor navigation reaches all sections", async ({ page }) => {
     const home = new HomePagePO(page);
 
     await home.gotoHome();
@@ -19,9 +19,8 @@ test.describe("Navigation", () => {
     }
   });
 
-  test("mobile anchor navigation works", async ({ page, isMobile }) => {
-    test.skip(!isMobile, "Only for mobile project");
-
+  // Mobile-only: runs on the mobile project; desktop projects skip it via grepInvert.
+  test("mobile anchor navigation works", async ({ page }) => {
     const home = new HomePagePO(page);
     await home.gotoHome();
 

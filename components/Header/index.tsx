@@ -2,7 +2,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { SetStateAction, useEffect, useState, useSyncExternalStore } from "react";
-import { useTheme } from "next-themes";
 import ThemeToggler from "./ThemeToggler";
 import menuData from "./menuData";
 import { toTestId } from "@/lib/testId";
@@ -18,15 +17,13 @@ const Header = () => {
     () => true,
     () => false,
   );
-  const { theme } = useTheme();
-  const imageSrc =
-    theme === "dark" ? "/images/logo-dark.png" : "/images/logo-light.png";
 
   const navbarToggleHandler = () => {
     setNavbarOpen(!navbarOpen);
   };
 
-  // Sticky Navbar
+  // Sticky Navbar. The initial value reads window on the client only, so it can
+  // differ from the server HTML; the `mounted && sticky` gate below hides that.
   const [sticky, setSticky] = useState(
     () =>
       globalThis.window !== undefined && globalThis.window.scrollY >= 80,
@@ -71,13 +68,20 @@ const Header = () => {
                 href="/"
                 className={`header-logo block w-full ${logoClasses}`}
               >
+                {/* Both logos ship in the HTML; CSS picks one, so there is no theme flash */}
                 <Image
-                  src={imageSrc}
+                  src="/images/logo-light.png"
                   alt="logo"
                   width={224}
                   height={56}
-                  className="object-fit lg:w-full"
-                  suppressHydrationWarning={true}
+                  className="object-fit lg:w-full dark:hidden"
+                />
+                <Image
+                  src="/images/logo-dark.png"
+                  alt="logo"
+                  width={224}
+                  height={56}
+                  className="object-fit lg:w-full hidden dark:block"
                 />
               </Link>
             </div>
@@ -118,6 +122,8 @@ const Header = () => {
                   id="navbarToggler"
                   data-testid="navbar-toggle"
                   aria-label="Mobile Menu"
+                  aria-expanded={navbarOpen}
+                  aria-controls="navbarCollapse"
                   className="absolute right-4 top-1/2 block translate-y-[-50%] rounded-lg px-3 py-1.5 ring-primary focus:ring-2 lg:hidden cursor-pointer"
                 >
                   <span
