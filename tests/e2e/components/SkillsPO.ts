@@ -9,8 +9,6 @@ export class SkillsPO {
 
   async expectSkill(skillTestId: string, parts: string[]) {
     const skill = this.page.getByTestId(skillTestId);
-    for (const part of parts) {
-      await expect(skill).toContainText(part);
-    }
+    await Promise.all(parts.map((part) => expect(skill).toContainText(part)));
   }
 }

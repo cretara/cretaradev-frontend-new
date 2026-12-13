@@ -10,14 +10,16 @@ test.describe("Skills section", () => {
     await home.gotoHome();
     await home.scrollToSection("skills");
 
-    for (const category of skillCategories) {
-      await home.skills.expectCategoryVisible(`skill-category-${toTestId(category.title)}`);
-      for (const skill of category.skills) {
-        await home.skills.expectSkill(`skill-item-${toTestId(skill.name)}`, [
-          skill.name,
-          `${skill.level} · ${skill.years} y`,
-        ]);
-      }
-    }
+    await Promise.all(
+      skillCategories.flatMap((category) => [
+        home.skills.expectCategoryVisible(`skill-category-${toTestId(category.title)}`),
+        ...category.skills.map((skill) =>
+          home.skills.expectSkill(`skill-item-${toTestId(skill.name)}`, [
+            skill.name,
+            `${skill.level} · ${skill.years} y`,
+          ]),
+        ),
+      ]),
+    );
   });
 });

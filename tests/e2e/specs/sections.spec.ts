@@ -11,38 +11,46 @@ test.describe("Projects, Education and Contact sections", () => {
   });
 
   test("renders every project, with safe links where one exists", async ({ page }) => {
-    for (const project of projects) {
-      const id = toTestId(project.title);
-      await expect(page.getByTestId(`project-card-${id}`)).toContainText(project.description);
+    await Promise.all(
+      projects.map(async (project) => {
+        const id = toTestId(project.title);
+        await expect(page.getByTestId(`project-card-${id}`)).toContainText(project.description);
 
-      const link = page.getByTestId(`project-link-${id}`);
-      if (!project.link) {
-        await expect(link).toHaveCount(0);
-        continue;
-      }
-      await expect(link).toHaveAttribute("href", /^https:\/\//);
-      await expect(link).toHaveAttribute("target", "_blank");
-      await expect(link).toHaveAttribute("rel", /noopener/);
-    }
+        const link = page.getByTestId(`project-link-${id}`);
+        if (!project.link) {
+          await expect(link).toHaveCount(0);
+          return;
+        }
+        await Promise.all([
+          expect(link).toHaveAttribute("href", /^https:\/\//),
+          expect(link).toHaveAttribute("target", "_blank"),
+          expect(link).toHaveAttribute("rel", /noopener/),
+        ]);
+      }),
+    );
   });
 
   test("renders the degree and every course", async ({ page }) => {
     await expect(page.getByTestId("education-degree")).toContainText(degree.title);
 
-    for (const topic of learningTopics) {
-      const card = page.getByTestId(`learning-${toTestId(topic.title)}`);
-      for (const course of topic.courses) {
-        await expect(card).toContainText(course.name);
-      }
-    }
+    await Promise.all(
+      learningTopics.flatMap((topic) => {
+        const card = page.getByTestId(`learning-${toTestId(topic.title)}`);
+        return topic.courses.map((course) => expect(card).toContainText(course.name));
+      }),
+    );
   });
 
   test("renders safe contact links", async ({ page }) => {
-    for (const contact of contactLinks) {
-      const link = page.getByTestId(`contact-link-${toTestId(contact.name)}`);
-      await expect(link).toHaveAttribute("href", contact.href);
-      await expect(link).toHaveAttribute("target", "_blank");
-      await expect(link).toHaveAttribute("rel", /noopener/);
-    }
+    await Promise.all(
+      contactLinks.map(async (contact) => {
+        const link = page.getByTestId(`contact-link-${toTestId(contact.name)}`);
+        await Promise.all([
+          expect(link).toHaveAttribute("href", contact.href),
+          expect(link).toHaveAttribute("target", "_blank"),
+          expect(link).toHaveAttribute("rel", /noopener/),
+        ]);
+      }),
+    );
   });
 });
