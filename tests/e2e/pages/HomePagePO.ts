@@ -39,6 +39,9 @@ export class HomePagePO extends BasePage {
     await this.expectSectionVisible("skills");
     await this.expectSectionVisible("experience");
     await this.expectSectionVisible("credentials");
+    await this.expectSectionVisible("projects");
+    await this.expectSectionVisible("education");
+    await this.expectSectionVisible("contact");
   }
 
   async expectScrollToTopVisibleAfterScroll() {

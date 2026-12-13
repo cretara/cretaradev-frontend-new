@@ -1,4 +1,5 @@
 export interface Skill {
     name: string;
-    level: number; // Skill level as a percentage (0-100)
+    level: "Expert" | "Advanced" | "Intermediate";
+    years: string; // e.g. "5" or "9+"
 }

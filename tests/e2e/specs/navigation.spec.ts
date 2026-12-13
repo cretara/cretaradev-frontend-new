@@ -1,7 +1,16 @@
 import { expect, test } from "../fixtures/test";
 import { HomePagePO } from "../pages/HomePagePO";
 
-const sectionIds = ["home", "about", "skills", "experience", "credentials"] as const;
+const sectionIds = [
+  "home",
+  "about",
+  "skills",
+  "experience",
+  "projects",
+  "credentials",
+  "education",
+  "contact",
+] as const;
 
 // Layout is chosen by the viewport, not the Playwright project, so every test
 // runs on every project (the header switches to the hamburger below lg = 1024px).
