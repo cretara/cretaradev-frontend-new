@@ -16,7 +16,8 @@ test.describe("Skills section", () => {
         ...category.skills.map((skill) =>
           home.skills.expectSkill(`skill-item-${toTestId(skill.name)}`, [
             skill.name,
-            `${skill.level} · ${skill.years} y`,
+            `${skill.level} · ${skill.years}${skill.orMore ? "+" : ""} y`,
+            `${skill.level} level, ${skill.years}${skill.orMore ? " or more" : ""} years`,
           ]),
         ),
       ]),

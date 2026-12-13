@@ -15,7 +15,7 @@ const Education = () => {
                 Background
               </span>
               <h2 className="mb-4 text-3xl font-bold text-black dark:text-white sm:text-4xl md:text-[40px]">
-                Education & Learning
+                Education &amp; Learning
               </h2>
               <p className="text-base font-medium leading-relaxed text-gray-600 dark:text-gray-300">
                 My degree, languages and a selection of recent courses.

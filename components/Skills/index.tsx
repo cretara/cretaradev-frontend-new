@@ -12,7 +12,7 @@ const Skills = () => {
                 Technical Expertise
               </span>
               <h2 className="mb-4 text-3xl font-bold text-black dark:text-white sm:text-4xl md:text-[40px]">
-                Skills & Technologies
+                Skills &amp; Technologies
               </h2>
               <p className="text-base font-medium leading-relaxed text-gray-600 dark:text-gray-300">
                 The technologies and methodologies I work with, with my level
@@ -41,8 +41,13 @@ const Skills = () => {
                       className="rounded bg-gray-100 px-3 py-2 text-sm font-medium text-gray-800 dark:bg-gray-700 dark:text-white"
                     >
                       {skill.name}
-                      <span className="ml-2 text-xs text-gray-600 dark:text-gray-300">
-                        {skill.level} · {skill.years} y
+                      <span aria-hidden="true" className="ml-2 text-xs text-gray-600 dark:text-gray-300">
+                        {skill.level} · {skill.years}
+                        {skill.orMore && "+"} y
+                      </span>
+                      <span className="sr-only">
+                        , {skill.level} level, {skill.years}
+                        {skill.orMore && " or more"} years
                       </span>
                     </li>
                   ))}

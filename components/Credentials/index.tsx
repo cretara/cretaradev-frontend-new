@@ -89,7 +89,7 @@ const Credentials = () => {
             <div 
               key={credential.linkHref} 
               data-testid={`credential-card-${index + 1}`}
-              className="bg-white p-8 rounded-xl shadow-2xl transition duration-500 transform hover:scale-[1.03] hover:shadow-indigo-300/50 border border-gray-100 flex flex-col items-center text-center group relative overflow-hidden"
+              className="bg-white p-8 rounded-xl shadow-2xl transition duration-500 transform hover:scale-[1.03] hover:shadow-indigo-300/50 border border-gray-100 dark:bg-gray-800 dark:border-gray-700 flex flex-col items-center text-center group relative overflow-hidden"
               style={{ animationDelay: `${index * 0.1}s` }} // Staggered appearance effect
             >
                 {/* Background overlay for hover effect */}
@@ -103,15 +103,15 @@ const Credentials = () => {
                     height={128}
                     className="w-32 h-auto mb-6 object-contain group-hover:scale-[1.02] transition duration-500"
                 />
-                <h3 className="text-xl font-semibold text-gray-800 mb-1">{credential.title}</h3>
-                <p className="text-sm text-indigo-600 mb-4 border-b pb-2 border-gray-100">Issued by {credential.description}{credential.date && ` · ${credential.date}`}</p>
-                <div className="w-full flex justify-center relative z-10 pt-2 text-black">
+                <h3 className="text-xl font-semibold text-gray-800 dark:text-white mb-1">{credential.title}</h3>
+                <p className="text-sm text-indigo-600 dark:text-gray-300 mb-4 border-b pb-2 border-gray-100 dark:border-gray-700">Issued by {credential.description}{credential.date && ` · ${credential.date}`}</p>
+                <div className="w-full flex justify-center relative z-10 pt-2 text-black dark:text-white">
                     <Link
                         href={credential.linkHref}
                       data-testid={`credential-link-${toTestId(credential.title)}`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center px-6 py-2 border border-indigo-300 text-sm font-medium rounded-full shadow-md text-black dark:text-white dark:bg-white hover:bg-indigo-50 transition duration-150"
+                        className="inline-flex items-center px-6 py-2 border border-indigo-300 text-sm font-medium rounded-full shadow-md text-black dark:text-white dark:bg-gray-700 dark:border-gray-600 hover:bg-indigo-50 dark:hover:bg-gray-600 transition duration-150"
                     >
                         View Credential
                     </Link>
