@@ -27,8 +27,26 @@ const menuData: Menu[] = [
   },
   {
     id: 5,
+    title: "Projects",
+    path: "/#projects",
+    newTab: false,
+  },
+  {
+    id: 6,
     title: "Credentials",
     path: "/#credentials",
+    newTab: false,
+  },
+  {
+    id: 7,
+    title: "Education",
+    path: "/#education",
+    newTab: false,
+  },
+  {
+    id: 8,
+    title: "Contact",
+    path: "/#contact",
     newTab: false,
   },
 ];

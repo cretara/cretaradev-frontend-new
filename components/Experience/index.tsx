@@ -7,13 +7,13 @@ const Experience = () => {
       <div className="container">
         <div className="-mx-4 flex flex-wrap">
           <div className="w-full px-4">
-            <div className="mx-auto mb-12 max-w-[510px] text-center lg:mb-20">
+            <div className="mx-auto mb-12 max-w-127.5 text-center lg:mb-20">
               <h2 className="mb-4 text-3xl font-bold text-black dark:text-white sm:text-4xl md:text-[40px]">
                 Professional Experience
               </h2>
               <p className="text-base font-medium leading-relaxed text-body-color">
                 Over 19 years of progressive experience in software development,
-                from junior developer to senior architect.
+                from junior developer to tech lead and architect.
               </p>
             </div>
           </div>
@@ -27,7 +27,7 @@ const Experience = () => {
 
               {experiences?.map((singleExperience, index) => (
                 <div
-                  key={singleExperience.year}
+                  key={`${singleExperience.year}-${singleExperience.company}`}
                   className={`wow fadeInUp relative mb-12 flex items-center ${index % 2 === 0 ? "md:flex-row" : "md:flex-row-reverse"
                     }`}
                   data-wow-delay=".1s" data-testid="experience-item"

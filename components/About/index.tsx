@@ -29,7 +29,7 @@ const About = () => {
                       />
                     </svg>
                     <h3 className="text-xl font-bold">
-                      Senior Full-Stack Developer and Cloud Solution Architect
+                      Tech Lead, Architect &amp; Senior Full-Stack Engineer
                     </h3>
                     <p className="text-sm opacity-90">19+ Years Experience</p>
                   </div>
@@ -40,27 +40,37 @@ const About = () => {
               <div className="wow fadeInUp max-w-117.5" data-wow-delay=".2s">
                 <div className="mb-9">
                   <h3 className="mb-4 text-xl font-bold text-black dark:text-white sm:text-2xl lg:text-xl xl:text-2xl">
-                    Full-Stack and Cloud Solution Architecture Excellence
+                    Full-Stack &amp; Cloud Architecture
                   </h3>
                   <p className="text-base font-medium leading-relaxed text-gray-600 dark:text-gray-300 sm:text-lg sm:leading-relaxed">
-                    With over 19 years of experience in software development, I
-                    specialize in creating enterprise-grade and scalable web and mobile applications
-                    for public administrations and enterprise clients.
+                    I build scalable web and mobile applications with Java and
+                    Spring Boot, Angular, React and AWS. I spent over a decade on
+                    Italian public-sector systems, mainly for the Abruzzo and
+                    Veneto Regions, and my system administration background helps
+                    me deliver reliable and secure services.
                   </p>
                 </div>
                 <div className="mb-9">
                   <h3 className="mb-4 text-xl font-bold text-black dark:text-white sm:text-2xl lg:text-xl xl:text-2xl">
-                    Architecture & Innovation
+                    Today
                   </h3>
                   <p className="text-base font-medium leading-relaxed text-gray-600 dark:text-gray-300 sm:text-lg sm:leading-relaxed">
-                    I design robust system architectures and implement
-                    cutting-edge technologies to solve complex business
-                    challenges while maintaining high code quality and
-                    performance standards, respecting users&apos; expectations and
-                    requests.
+                    I lead the design of back-office and front-office
+                    applications for the Italian Ministry of Enterprises and Made
+                    in Italy (MIMIT). Before that I worked on autonomous driving
+                    data platforms for BMW.
                   </p>
                 </div>
                 <div className="mb-1">
+                  <h3 className="mb-4 text-xl font-bold text-black dark:text-white sm:text-2xl lg:text-xl xl:text-2xl">
+                    AI Engineer &amp; Agentic Workflows
+                  </h3>
+                  <p className="text-base font-medium leading-relaxed text-gray-600 dark:text-gray-300 sm:text-lg sm:leading-relaxed">
+                    I use Claude, GitHub Copilot and agentic workflows in daily
+                    development, and help teams adopt them.
+                  </p>
+                </div>
+                                <div className="mb-1">
                   <h3 className="mb-4 text-xl font-bold text-black dark:text-white sm:text-2xl lg:text-xl xl:text-2xl">
                     Open Source Advocate
                   </h3>

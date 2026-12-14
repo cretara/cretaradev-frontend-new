@@ -8,8 +8,8 @@ import ScrollToTop from "@/components/ScrollToTop";
 import { Analytics } from "@vercel/analytics/next";
 
 export const metadata: Metadata = {
-  title: "Cretara.dev - Full-Stack Engineer & Architect",
-  description: "Portfolio of a senior full-stack engineer with 19+ years of experience in web and mobile development for enterprise and public sector clients.",
+  title: "Cretara.dev - Tech Lead, Architect & Full-Stack Engineer",
+  description: "Portfolio of a tech lead, architect and senior full-stack engineer with 19+ years of experience in web, cloud and mobile applications.",
 };
 
 export default function RootLayout({

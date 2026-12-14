@@ -4,18 +4,23 @@ import { test } from "../fixtures/test";
 import { HomePagePO } from "../pages/HomePagePO";
 
 test.describe("Skills section", () => {
-  test("skills categories render and animation reaches the data level", async ({ page }) => {
+  test("renders every category and skill with its level and years", async ({ page }) => {
     const home = new HomePagePO(page);
-    const category = skillCategories[0];
-    const skill = category.skills[0];
 
     await home.gotoHome();
     await home.scrollToSection("skills");
 
-    await home.skills.expectCategoryVisible(`skill-category-${toTestId(category.title)}`);
-    await home.skills.expectProgressAnimatedTo(
-      `skill-progress-${toTestId(skill.name)}`,
-      skill.level,
+    await Promise.all(
+      skillCategories.flatMap((category) => [
+        home.skills.expectCategoryVisible(`skill-category-${toTestId(category.title)}`),
+        ...category.skills.map((skill) =>
+          home.skills.expectSkill(`skill-item-${toTestId(skill.name)}`, [
+            skill.name,
+            `${skill.level} · ${skill.years}${skill.orMore ? "+" : ""} y`,
+            `${skill.level} level, ${skill.years}${skill.orMore ? " or more" : ""} years`,
+          ]),
+        ),
+      ]),
     );
   });
 });
