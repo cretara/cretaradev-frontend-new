@@ -1,73 +1,38 @@
-import Image from "next/image";
 import Link from "next/link";
+
+const socialLinks = [
+  { id: "github", name: "GitHub", href: "https://github.com/cretara" },
+  { id: "linkedin", name: "LinkedIn", href: "https://www.linkedin.com/in/pier-daniele-cretara" },
+  { id: "x", name: "X", href: "https://x.com/cretaradev" },
+];
 
 const Footer = () => {
   return (
-    <div id={"main"}>
-      <footer
-        className="wow fadeInUp relative z-10 bg-primary bg-opacity-5 pt-16 md:pt-20 lg:pt-20"
-        data-wow-delay=".1s"
-      >
-        <div className="container">
-          <div className="-mx-4 flex flex-wrap">
-            <div className="w-full px-4">
-              <div className="mb-12 lg:mb-16">
-                <div className="mt-8 flex items-center justify-center gap-4">
-                  <Link
-                    href="https://github.com/cretara"
-                    data-testid="social-link-github"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="GitHub profile"
-                    className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-gray-200 bg-white transition-transform duration-200 hover:-translate-y-0.5 hover:border-primary dark:border-slate-300 dark:bg-white"
-                  >
-                    <Image
-                      src="/images/social/github.svg"
-                      alt="GitHub"
-                      width={22}
-                      height={22}
-                      className="rounded-full"
-                    />
-                  </Link>
-                  <Link
-                    href="https://www.linkedin.com/in/pier-daniele-cretara"
-                    data-testid="social-link-linkedin"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="LinkedIn profile"
-                    className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-gray-200 bg-white transition-transform duration-200 hover:-translate-y-0.5 hover:border-primary dark:border-slate-700 dark:bg-slate-900"
-                  >
-                    <Image
-                      src="/images/social/linkedin.svg"
-                      alt="LinkedIn"
-                      width={22}
-                      height={22}
-                      className="rounded-full"
-                    />
-                  </Link>
-                  <Link
-                    href="https://x.com/cretaradev"
-                    data-testid="social-link-x"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="X profile"
-                    className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-gray-200 bg-white transition-transform duration-200 hover:-translate-y-0.5 hover:border-primary dark:border-slate-700 dark:bg-slate-900"
-                  >
-                    <Image
-                      src="/images/social/x.svg"
-                      alt="X"
-                      width={22}
-                      height={22}
-                      className="rounded-full"
-                    />
-                  </Link>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </footer>
-    </div>
+    <footer className="border-t border-line">
+      <div className="wrap flex flex-wrap items-center justify-between gap-x-6 gap-y-3 py-5 font-mono text-xs text-faint">
+        <p>© {new Date().getFullYear()} Pier Daniele Cretara</p>
+        <ul className="flex flex-wrap items-center gap-1">
+          {socialLinks.map((link) => (
+            <li key={link.id}>
+              <Link
+                href={link.href}
+                data-testid={`social-link-${link.id}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${link.name} profile`}
+                className="flex min-h-11 items-center px-3 hover:text-ink"
+              >
+                {link.name} ↗
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <p className="flex items-center gap-2">
+          cretara.dev · built with Next.js
+          <span aria-hidden="true" className="h-3.5 w-1.75 bg-signal" />
+        </p>
+      </div>
+    </footer>
   );
 };
 

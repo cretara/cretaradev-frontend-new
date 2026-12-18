@@ -12,6 +12,17 @@ const sectionIds = [
   "contact",
 ] as const;
 
+// The desktop pill shows the logo and five groups; each lands on the group's
+// first section (the mobile sheet lists every section, so it covers the rest).
+const desktopLinks = [
+  { group: "home", section: "home" },
+  { group: "profile", section: "about" },
+  { group: "work", section: "experience" },
+  { group: "expertise", section: "skills" },
+  { group: "learning", section: "credentials" },
+  { group: "contact", section: "contact" },
+] as const;
+
 // Layout is chosen by the viewport, not the Playwright project, so every test
 // runs on every project (the header switches to the hamburger below lg = 1024px).
 const DESKTOP_VIEWPORT = { width: 1440, height: 900 };
@@ -24,33 +35,32 @@ test.describe("Navigation", () => {
     expect(response.status()).toBe(404);
   });
 
-  test("desktop anchor navigation reaches all sections", async ({ page }) => {
-    await page.setViewportSize(DESKTOP_VIEWPORT);
-    const home = new HomePagePO(page);
+  for (const { group, section } of desktopLinks) {
+    test(`desktop nav link "${group}" reaches #${section}`, async ({ page }) => {
+      await page.setViewportSize(DESKTOP_VIEWPORT);
+      const home = new HomePagePO(page);
+      await home.gotoHome();
 
-    await home.gotoHome();
-
-    for (const section of sectionIds) {
-      await home.header.navigateDesktopTo(section);
+      await home.header.navigateDesktopTo(group);
       // Hash is set synchronously on anchor click — assert it first (deterministic)
       await expect.poll(() => new URL(page.url()).hash).toBe(`#${section}`);
       await expect(page.locator(`#${section}`)).toBeInViewport();
-    }
-  });
+    });
+  }
 
-  test("mobile anchor navigation works", async ({ page }) => {
-    await page.setViewportSize(MOBILE_VIEWPORT);
-    const home = new HomePagePO(page);
-    await home.gotoHome();
+  for (const section of sectionIds) {
+    test(`mobile nav link reaches #${section} and closes the menu`, async ({ page }) => {
+      await page.setViewportSize(MOBILE_VIEWPORT);
+      const home = new HomePagePO(page);
+      await home.gotoHome();
 
-    for (const section of sectionIds) {
       await home.header.navigateMobileTo(section);
       await expect.poll(() => new URL(page.url()).hash).toBe(`#${section}`);
       await expect(page.locator(`#${section}`)).toBeInViewport();
       // Choosing a link closes the menu
       await home.header.expectMobileMenuClosed();
-    }
-  });
+    });
+  }
 
   test("mobile menu closes on Escape and refocuses the toggle", async ({ page }) => {
     await page.setViewportSize(MOBILE_VIEWPORT);

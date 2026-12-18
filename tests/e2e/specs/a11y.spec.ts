@@ -24,10 +24,17 @@ test.describe("Accessibility", () => {
     await home.gotoHome();
     await home.header.toggleTheme();
     await expect(page.locator("html")).toHaveClass(/\bdark\b/);
-    // Colours transition over ~300ms; scanning mid-transition yields false contrast failures
-    // (a cancelled/replaced animation rejects `finished`, which also means it is done)
+    // Colours transition briefly after the toggle; scanning mid-transition yields false
+    // contrast failures. Only CSS transitions are awaited: the page also runs an infinite
+    // "now" ping and a scroll-linked spine, whose `finished` never settles.
+    // (a cancelled/replaced transition rejects `finished`, which also means it is done)
     await page.evaluate(() =>
-      Promise.all(document.getAnimations().map((a) => a.finished.catch(() => undefined))),
+      Promise.all(
+        document
+          .getAnimations()
+          .filter((a) => a instanceof CSSTransition)
+          .map((a) => a.finished.catch(() => undefined)),
+      ),
     );
 
     const results = await scan(page);

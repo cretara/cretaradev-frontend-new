@@ -2,308 +2,301 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* Theme CSS Custom Properties */
+/*
+  Aurora Trace design tokens.
+  One line of light (trace -> signal) runs through the page; every other
+  surface is hairline, glass and type. Light is the default palette, .dark
+  overrides it (next-themes sets the class on <html>).
+  Text pairs on --ground meet WCAG AA (4.5:1) in both palettes.
+*/
 :root {
-  --foreground-rgb: 0, 0, 0;
-  --background-start-rgb: 214, 219, 220;
-  --background-end-rgb: 255, 255, 255;
-  /* Increase light theme contrast for Tailwind v4 gray tokens */
-  /* This safely bumps common paragraph/link grays without touching headings */
-  --color-gray-500: #475569; /* slate-600: darker than default gray-500 */
-  --color-gray-600: #374151; /* gray-700 for stronger contrast on white */
-  --primary: #4f46e5;
-  --primary-hover: #4338ca;
-  --body-color: #374151; /* gray-700 for readable body copy on white */
-  --gray-light: #f7f8fc;
-  --bg-color-dark: #0f172a;
-  --dark: #1e293b;
-  --gray-dark: #1f2937;
+  --ground: #f7f8fc;
+  --ink: #0b1020;
+  --ink-soft: #2b3247;
+  --muted: #4a5268;
+  --faint: #5e6680;
+  --line: rgb(11 16 32 / 0.1);
+  --line-strong: rgb(11 16 32 / 0.18);
+  --glass: rgb(11 16 32 / 0.03);
+  --glass-hover: rgb(11 16 32 / 0.05);
+  --nav: rgb(255 255 255 / 0.75);
+  --on-ink: #f7f8fc;
+  --trace: #4f46e5;
+  --signal: #0e7490;
+  --probe: rgb(14 116 144 / 0.45);
+  --meter-off: rgb(11 16 32 / 0.1);
+  --meter-mid: rgb(11 16 32 / 0.4);
+
+  /* Page gutter; the spine sits in the middle of it */
+  --gutter: clamp(1.25rem, 5.5vw, 5rem);
 }
 
-/*
-  The default border color has changed to `currentcolor` in Tailwind CSS v4,
-  so we've added these compatibility styles to make sure everything still
-  looks the same as it did with Tailwind CSS v3.
+.dark {
+  --ground: #0b1020;
+  --ink: #eceff7;
+  --ink-soft: #c9cfdd;
+  --muted: #a3acc2;
+  --faint: #7f89a3;
+  --line: rgb(255 255 255 / 0.09);
+  --line-strong: rgb(255 255 255 / 0.16);
+  --glass: rgb(255 255 255 / 0.035);
+  --glass-hover: rgb(255 255 255 / 0.055);
+  --nav: rgb(14 20 40 / 0.72);
+  --on-ink: #0b1020;
+  --trace: #8b8cf8;
+  --signal: #5ee6f5;
+  --probe: rgb(94 230 245 / 0.45);
+  --meter-off: rgb(255 255 255 / 0.08);
+  --meter-mid: rgb(255 255 255 / 0.45);
+}
 
-  If we ever want to remove these styles, we need to add an explicit border
-  color utility to any element that depends on these defaults.
-*/
+@theme inline {
+  --color-ground: var(--ground);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-glass: var(--glass);
+  --color-glass-hover: var(--glass-hover);
+  --color-nav: var(--nav);
+  --color-on-ink: var(--on-ink);
+  --color-trace: var(--trace);
+  --color-signal: var(--signal);
+  --color-probe: var(--probe);
+  --color-meter-off: var(--meter-off);
+  --color-meter-mid: var(--meter-mid);
+
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+@theme {
+  --radius-card: 1.25rem;
+  --shadow-float: 0 12px 40px rgb(0 0 0 / 0.18);
+
+  /* Type roles */
+  --text-display: clamp(2.75rem, 6.2vw, 5.5rem);
+  --text-display--line-height: 0.98;
+  --text-display--letter-spacing: -0.045em;
+  --text-display--font-weight: 600;
+
+  --text-headline: clamp(2.125rem, 3.7vw, 3.25rem);
+  --text-headline--line-height: 1.04;
+  --text-headline--letter-spacing: -0.035em;
+  --text-headline--font-weight: 600;
+
+  --text-closing: clamp(2.75rem, 5.6vw, 5rem);
+  --text-closing--line-height: 1.02;
+  --text-closing--letter-spacing: -0.045em;
+  --text-closing--font-weight: 600;
+
+  --text-body: 1.0625rem;
+  --text-body--line-height: 1.75rem;
+}
+
 @layer base {
   *,
   ::after,
   ::before,
   ::backdrop,
   ::file-selector-button {
-    border-color: var(--color-gray-200, currentcolor);
+    border-color: var(--line);
+  }
+
+  html {
+    background-color: var(--ground);
+    color-scheme: light;
+    scroll-behavior: smooth;
+    /* Keeps anchored sections clear of the sticky header */
+    scroll-padding-top: 6rem;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: var(--ground);
+    color: var(--ink);
+  }
+
+  a {
+    color: inherit;
+  }
+
+  :where(a, button, [tabindex]):focus-visible {
+    outline: 2px solid var(--signal);
+    outline-offset: 3px;
   }
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --foreground-rgb: 255, 255, 255;
-    --background-start-rgb: 0, 0, 0;
-    --background-end-rgb: 0, 0, 0;
-  }
-}
-
-body {
-  scroll-behavior: smooth;
-  background-color: #ffffff !important;
-  color: #374151 !important; /* gray-700: AA on white for paragraphs */
-  transition:
-    background-color 0.3s ease,
-    color 0.3s ease;
-}
-
-.dark body {
-  background-color: #0f172a !important;
-  color: #f1f5f9 !important;
-}
-
-#home {
-  background-color: transparent;
-}
-
-.dark #home {
-  background-color: transparent;
-}
-
-html {
-  background-color: #ffffff !important;
-  scroll-behavior: smooth;
-}
-
-.dark html {
-  background-color: #0f172a !important;
-}
-
-/* Custom portfolio styles */
-.wow {
-  opacity: 1;
-  transition: all 0.6s ease-in-out;
-}
-
-/* Dark mode overrides */
-.dark {
-  --body-color: #cbd5e1;
-  --gray-light: #1e293b;
-  --bg-color-dark: #0f172a;
-}
-
-/* Utility classes */
-.text-primary {
-  color: var(--primary);
-}
-
-.bg-primary {
-  background-color: var(--primary);
-}
-
-.border-primary {
-  border-color: var(--primary);
-}
-
-.text-body-color {
-  color: var(--body-color);
-}
-
-.bg-gray-light {
-  background-color: var(--gray-light);
-}
-
-.bg-bg-color-dark {
-  background-color: var(--bg-color-dark);
-}
-
-.bg-dark {
-  background-color: var(--dark);
-}
-
-/* Shadow utilities */
-.shadow-one {
-  box-shadow: 0 2px 3px rgba(7, 7, 77, 0.05);
-}
-
-.shadow-two {
-  box-shadow: 0 5px 10px rgba(4, 10, 34, 0.15);
-}
-
-.shadow-three {
-  box-shadow: 0 5px 15px rgba(34, 34, 34, 0.1);
-}
-
-.shadow-submit {
-  box-shadow: 0 5px 20px rgba(4, 10, 34, 0.1);
-}
-
-.shadow-submit-dark {
-  box-shadow: 0 5px 20px rgba(4, 10, 34, 0.1);
-}
-
-.drop-shadow-three {
-  filter: drop-shadow(0 5px 15px rgba(34, 34, 34, 0.1));
-}
-
-/* Container styles */
-.container {
-  max-width: 1170px;
-  margin: 0 auto;
-  padding: 0 20px;
-}
-
-@media (max-width: 1199px) {
-  .container {
-    max-width: 1140px;
-  }
-}
-
-@media (max-width: 991px) {
-  .container {
-    max-width: 960px;
-  }
-}
-
-@media (max-width: 767px) {
-  .container {
-    max-width: 540px;
-  }
-}
-
-@media (max-width: 575px) {
-  .container {
-    max-width: 100%;
-    padding: 0 15px;
-  }
-}
-
-/* Custom button hover effects */
-.btn-primary {
-  background-color: var(--primary);
-  color: white;
-  transition: all 0.3s ease-in-out;
-}
-
-.btn-primary:hover {
-  background-color: var(--primary-hover);
-  transform: translateY(-2px);
-  box-shadow: 0 5px 15px rgba(79, 70, 229, 0.4);
-}
-
-/* Improve default link readability in light mode */
-a {
-  color: inherit;
-}
-.dark a {
-  color: inherit;
-}
-
-/* Portfolio grid animations */
-.portfolio-item {
-  transition: all 0.3s ease-in-out;
-}
-
-.portfolio-item:hover {
-  transform: translateY(-5px);
-}
-
-/* Timeline styles */
-.timeline-item {
-  position: relative;
-}
-
-.timeline-item::before {
-  content: "";
-  position: absolute;
-  left: 20px;
-  top: 0;
-  bottom: 0;
-  width: 2px;
-  background-color: var(--primary);
-}
-
-/* Progress bar animations */
-.progress-bar {
-  animation: progressAnimation 2s ease-in-out;
-}
-
-@keyframes progressAnimation {
-  from {
-    width: 0;
-  }
-}
-
-/* Card hover effects */
-.card-hover {
-  transition: all 0.3s ease-in-out;
-}
-
-.card-hover:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
-}
-
-/* Responsive text sizing */
-@media (max-width: 768px) {
-  h1 {
-    font-size: 2rem !important;
-  }
-
-  h2 {
-    font-size: 1.75rem !important;
-  }
-
-  h3 {
-    font-size: 1.5rem !important;
-  }
-}
-
-/* Additional Tailwind utility classes for theme support */
 @layer components {
-  .bg-gray-2 {
-    background-color: #f1f5f9;
+  /* Centred content column with the page gutter on both sides */
+  .wrap {
+    position: relative;
+    max-width: 80rem;
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+    box-sizing: content-box;
   }
 
-  .dark .bg-gray-2 {
-    background-color: #334155;
+  /* §0n labels, dates, captions */
+  .label-mono {
+    font-family: var(--font-mono), serif;
+    font-size: 0.75rem;
+    line-height: 1rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
   }
 
-  .bg-dark-bg {
-    background-color: #0f172a;
+  /* Glass panel; hovering lights its edge */
+  .panel {
+    border: 1px solid var(--line);
+    background-color: var(--glass);
+    transition:
+      border-color 0.2s ease,
+      background-color 0.2s ease;
   }
 
-  .dark .bg-dark-bg {
-    background-color: #1e293b;
+  .panel-probe:hover,
+  .panel-probe:focus-within {
+    border-color: var(--probe);
+    background-color: var(--glass-hover);
   }
 
-  .bg-bg-color-dark {
-    background-color: var(--bg-color-dark);
+  .btn-solid,
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem;
+    min-height: 3.25rem;
+    padding-inline: 1.5rem;
+    border-radius: 9999px;
+    font-size: 1rem;
+    text-decoration: none;
   }
 
-  .dark .bg-bg-color-dark {
-    background-color: #0f172a;
+  .btn-solid {
+    background-color: var(--ink);
+    color: var(--on-ink);
+    font-weight: 600;
   }
 
-  .text-dark {
-    color: #1f2937; /* Slightly darker for better contrast */
+  .btn-ghost {
+    border: 1px solid var(--line-strong);
+    color: var(--ink);
+    font-weight: 500;
   }
 
-  .dark .text-dark {
-    color: #f8fafc;
+  .btn-ghost:hover {
+    border-color: var(--probe);
   }
 
-  .bg-dark {
-    background-color: #1e293b;
+  /* The spine: a 1px line in the middle of the left gutter */
+  .spine {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: calc(var(--gutter) / 2);
+    width: 1px;
+    background-color: var(--line);
+    pointer-events: none;
   }
 
-  .dark .bg-dark {
-    background-color: #334155;
+  .spine-fill {
+    height: 100%;
+    transform-origin: top;
+    background: linear-gradient(180deg, transparent 0%, var(--trace) 30%, var(--signal) 100%);
+    opacity: 0.35;
   }
 
-  .bg-gray-light {
-    background-color: var(--gray-light);
+  @supports (animation-timeline: scroll()) {
+    .spine-fill {
+      opacity: 1;
+      animation: spine-grow linear both;
+      animation-timeline: scroll(root);
+    }
   }
 
-  .dark .bg-gray-light {
-    background-color: #1e293b;
+  /* A node sits on the spine, level with the element that holds it */
+  .node {
+    position: absolute;
+    top: 50%;
+    left: calc(var(--gutter) / -2 - 4.5px);
+    width: 9px;
+    height: 9px;
+    border-radius: 9999px;
+    border: 1.5px solid var(--trace);
+    background-color: var(--ground);
+    translate: 0 -50%;
+  }
+
+  .node-start {
+    border-color: var(--trace);
+    background-color: var(--trace);
+  }
+
+  .node-live {
+    border-color: var(--signal);
+    background-color: var(--signal);
+    box-shadow: 0 0 14px var(--signal);
+  }
+
+  .trace-draw {
+    stroke-dasharray: 1700;
+    animation: trace-draw 1.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  .ping {
+    animation: ping 2.4s ease-out infinite;
+  }
+}
+
+@keyframes spine-grow {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes trace-draw {
+  from {
+    stroke-dashoffset: 1700;
+  }
+}
+
+@keyframes ping {
+  from {
+    r: 4px;
+    opacity: 0.9;
+  }
+  to {
+    r: 16px;
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .trace-draw,
+  .ping,
+  .spine-fill {
+    animation: none;
+  }
+
+  .spine-fill {
+    opacity: 0.35;
+  }
+
+  .panel {
+    transition: none;
   }
 }

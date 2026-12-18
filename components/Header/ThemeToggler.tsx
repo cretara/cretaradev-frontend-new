@@ -32,9 +32,7 @@ const ThemeToggler = () => {
   );
 
   if (!mounted) {
-    return (
-      <div className="h-9 w-9 md:h-14 md:w-14 rounded-full bg-gray-200 animate-pulse" />
-    );
+    return <div aria-hidden="true" className="size-11 rounded-full border border-line bg-glass" />;
   }
 
   const isDark = resolvedTheme === "dark";
@@ -48,17 +46,8 @@ const ThemeToggler = () => {
     <button
       onClick={toggleTheme}
       data-testid="theme-toggle"
-      className="
-        bg-gray-100
-        hover:bg-gray-200
-        flex h-9 w-9 cursor-pointer items-center justify-center
-        rounded-full text-gray-900
-        md:h-14 md:w-14
-        transition-all duration-300 ease-in-out
-        shadow-sm hover:shadow-md
-        focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2
-        border border-gray-200
-      "
+      type="button"
+      className="flex size-11 cursor-pointer items-center justify-center rounded-full border border-line-strong text-muted hover:border-probe hover:text-ink"
       aria-label={`Switch to ${isDark ? "light" : "dark"} mode`}
       title={`Current: ${theme} (${resolvedTheme})`}
     >
@@ -67,7 +56,7 @@ const ThemeToggler = () => {
           viewBox="0 0 25 24"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
-          className="h-5 w-5 md:h-6 md:w-6 transition-transform duration-300 hover:rotate-12"
+          className="size-4.5"
           aria-hidden="true"
         >
           {/* Sun icon */}
@@ -92,7 +81,7 @@ const ThemeToggler = () => {
       ) : (
         <svg
           viewBox="0 0 23 23"
-          className="h-5 w-5 md:h-6 md:w-6 transition-transform duration-300 hover:-rotate-12"
+          className="size-4.5"
           fill="none"
           aria-hidden="true"
         >
