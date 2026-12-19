@@ -4,6 +4,9 @@ import {AboutPagePO} from "../pages/AboutPagePO";
 import {scan} from "@/tests/e2e/fixtures/a11y";
 
 test.describe("Accessibility", () => {
+    // Scans must not race the infinite decorative animations (ping, trace-draw)
+    test.use({reducedMotion: "reduce"});
+
     test("homepage has no WCAG A/AA violations", async ({page}) => {
         const home = new HomePagePO(page);
         await home.gotoHome();

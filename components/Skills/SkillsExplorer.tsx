@@ -4,7 +4,7 @@ import type { SkillCategory } from "@/types/skill-category";
 import type { Skill } from "@/types/skill";
 import { toTestId } from "@/lib/testId";
 
-const LEVELS = ["All", "Expert", "Advanced"] as const;
+const LEVELS = ["All", "Expert", "Advanced", "Intermediate"] as const;
 type LevelFilter = (typeof LEVELS)[number];
 
 /** One meter segment per year of experience, up to the 9+ cap */
@@ -22,19 +22,23 @@ const legend: { level: Skill["level"]; tone: string }[] = [
   { level: "Intermediate", tone: segmentTone.Intermediate },
 ];
 
-const SkillsExplorer = ({ categories }: { categories: SkillCategory[] }) => {
+const SkillsExplorer = ({ categories, sectionIndex }: { categories: SkillCategory[]; sectionIndex: string }) => {
   const [filter, setFilter] = useState<LevelFilter>("All");
 
   const shown = categories
     .map((category, index) => ({
       ...category,
-      code: `03.${index + 1}`,
+      code: `${sectionIndex}.${index + 1}`,
       skills: category.skills.filter((skill) => filter === "All" || skill.level === filter),
     }))
     .filter((category) => category.skills.length > 0);
 
+  const skillCount = shown.reduce((total, category) => total + category.skills.length, 0);
   return (
     <>
+      <p aria-live="polite" className="sr-only">
+        {skillCount} skills shown
+      </p>
       <div className="mt-10 flex flex-wrap items-center justify-between gap-4">
         <div className="flex flex-wrap items-center gap-5 font-mono text-xs text-muted">
           {legend.map((item) => (
@@ -86,8 +90,7 @@ const SkillsExplorer = ({ categories }: { categories: SkillCategory[] }) => {
                         {skill.level} · {years} y
                       </span>
                       <span className="sr-only">
-                        , {skill.level} level, {skill.years}
-                        {skill.orMore && " or more"} years
+                        {`${skill.level} level, ${skill.years}${skill.orMore ? " or more" : ""} years`}
                       </span>
                     </div>
                     <div aria-hidden="true" className="mt-2 flex gap-0.75">

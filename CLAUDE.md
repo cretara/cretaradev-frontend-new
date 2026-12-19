@@ -30,13 +30,12 @@ npx playwright test --project=chromium-desktop   # one project only
 Next.js App Router portfolio site for `cretara.dev`. React 19, TypeScript, `next-themes`, Vercel Analytics, Tailwind CSS v4.
 
 - `app/layout.tsx` is the global shell: wraps every route with `Providers`, `Header`, `Footer`, `ScrollToTop`.
-- `app/page.tsx` renders the homepage through `components/Body`, which assembles landing sections in order: hero, `About`, `Skills`, `Experience`, `Projects`, `Credentials`, `Education`, `Contact`.
+- `app/page.tsx` renders the homepage through `components/Body`, which assembles landing sections in order: hero (`components/Hero`: `CareerSignal` SVG + `data.ts` milestones), `About`, `Experience`, `Skills` (client `SkillsExplorer` with level filter), `Projects`, `Credentials`, `Education`, `Contact`. Check `components/Body` for the authoritative order.
 - Navigation is single-page anchor-based. `components/Header/menuData.tsx` defines menu entries — they must stay aligned with the section `id` values in the rendered components.
 - Content is local/static:
   - `app/constants/skill-categories.ts` — structured skills data (level name + years, taken from the CV).
-  - `components/{Experience,Projects,Education,Contact}/data.ts` hold each section's typed content; `components/Credentials/index.tsx` keeps its array inline. No API layer. Reshape entries → update matching interfaces in `types/`.
+  - `components/{Experience,Projects,Education,Contact,Credentials,Hero}/data.ts` hold each section's typed content. No API layer. Reshape entries → update matching interfaces in `types/`.
 - `app/about/page.tsx` is a separate route and is NOT the source of the homepage About section (homepage uses `components/About/index.tsx`).
-- `dictionaries/en.json` / `dictionaries/it.json` exist but the UI is not currently wired to load them.
 - Vercel Analytics mounted in both `app/layout.tsx` and `app/page.tsx` — check for duplication before adding more.
 
 ## Conventions

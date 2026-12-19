@@ -1,3 +1,4 @@
+import { useId } from "react";
 import { milestones, signalAxis, signalNow } from "@/components/Hero/data";
 
 const WIDTH = 1280;
@@ -36,11 +37,15 @@ const years = Array.from(
  * today, drawn once on load. Static SVG, rendered on the server.
  */
 const CareerSignal = () => {
+  // Unique ids per instance, so a second signal on a page keeps its own gradient and filter
+  const uid = useId().replaceAll(/\W/g, "");
+  const gradientId = `career-signal-${uid}`;
+  const glowId = `career-signal-glow-${uid}`;
   const path = buildPath();
   const last = milestones[milestones.length - 1];
   const nowX = xOf(signalNow);
   const nowY = LEVEL_Y[last.level];
-  const description = `Career signal from 2007 to today, stepping up in scope: ${milestones
+  const description = `Career signal from ${signalAxis.from} to today, stepping up in scope: ${milestones
     .map((milestone) => milestone.label.replace(" · ", " "))
     .join(", ")}.`;
 
@@ -52,12 +57,12 @@ const CareerSignal = () => {
       className="block h-auto w-full overflow-visible font-mono"
     >
       <defs>
-        <linearGradient id="career-signal" x1="0" y1="0" x2={WIDTH} y2="0" gradientUnits="userSpaceOnUse">
+        <linearGradient id={gradientId} x1="0" y1="0" x2={WIDTH} y2="0" gradientUnits="userSpaceOnUse">
           <stop offset="0" style={{ stopColor: "var(--trace)", stopOpacity: 0.3 }} />
           <stop offset="0.6" style={{ stopColor: "var(--trace)" }} />
           <stop offset="0.93" style={{ stopColor: "var(--signal)" }} />
         </linearGradient>
-        <filter id="career-signal-glow" x="-5%" y="-60%" width="110%" height="220%">
+        <filter id={glowId} x="-5%" y="-60%" width="110%" height="220%">
           <feGaussianBlur stdDeviation="5" />
         </filter>
       </defs>
@@ -88,16 +93,16 @@ const CareerSignal = () => {
       />
       <path
         d={path}
-        stroke="url(#career-signal)"
+        stroke={`url(#${gradientId})`}
         strokeWidth="6"
         fill="none"
         opacity="0.5"
-        filter="url(#career-signal-glow)"
+        filter={`url(#${glowId})`}
         className="trace-draw"
       />
       <path
         d={path}
-        stroke="url(#career-signal)"
+        stroke={`url(#${gradientId})`}
         strokeWidth="2"
         strokeLinecap="round"
         fill="none"

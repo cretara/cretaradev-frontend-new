@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import ThemeToggler from "./ThemeToggler";
 import menuData from "./menuData";
 import { toTestId } from "@/lib/testId";
@@ -14,25 +14,12 @@ const groupOfSection = new Map(
   ),
 );
 
-/** The cretara.dev mark: a short rising trace */
-const TraceGlyph = () => (
-  <svg width="22" height="14" viewBox="0 0 22 14" fill="none" aria-hidden="true">
-    <path
-      d="M1 12H6C7.5 12 7.5 2 9 2H13C14.5 2 14.5 7 16 7H21"
-      stroke="url(#glyph-trace)"
-      strokeWidth="2"
-      strokeLinecap="round"
-    />
-    <defs>
-      <linearGradient id="glyph-trace" x1="1" y1="0" x2="21" y2="0" gradientUnits="userSpaceOnUse">
-        <stop style={{ stopColor: "var(--trace)" }} />
-        <stop offset="1" style={{ stopColor: "var(--signal)" }} />
-      </linearGradient>
-    </defs>
-  </svg>
-);
+const subscribeToScroll = (onChange: () => void) => {
+  globalThis.window.addEventListener("scroll", onChange, { passive: true });
+  return () => globalThis.window.removeEventListener("scroll", onChange);
+};
 
-const Header = () => {
+const Header = ({ glyph }: { glyph: ReactNode }) => {
   const [navbarOpen, setNavbarOpen] = useState(false);
   // true only after hydration; false on server and first client render
   const mounted = useSyncExternalStore(
@@ -55,17 +42,27 @@ const Header = () => {
     return () => globalThis.window.removeEventListener("keydown", onKeyDown);
   }, [navbarOpen]);
 
-  // The pill lifts off the page once it has scrolled 80px. The initial value
-  // reads window on the client only; the `mounted && scrolled` gate hides that.
-  const [scrolled, setScrolled] = useState(
-    () => globalThis.window !== undefined && globalThis.window.scrollY >= 80,
-  );
-
+  // While the mobile menu is open, the page behind it neither scrolls nor takes focus
   useEffect(() => {
-    const onScroll = () => setScrolled(globalThis.window.scrollY >= 80);
-    globalThis.window.addEventListener("scroll", onScroll, { passive: true });
-    return () => globalThis.window.removeEventListener("scroll", onScroll);
-  }, []);
+    if (!navbarOpen) return;
+    const behind = document.querySelectorAll("main, footer");
+    const root = document.documentElement;
+    const previousOverflow = root.style.overflow;
+    root.style.overflow = "hidden";
+    behind.forEach((element) => element.setAttribute("inert", ""));
+    return () => {
+      root.style.overflow = previousOverflow;
+      behind.forEach((element) => element.removeAttribute("inert"));
+    };
+  }, [navbarOpen]);
+
+  // The pill lifts off the page once it has scrolled 80px; the `mounted &&`
+  // gate keeps the first client render identical to the server's.
+  const scrolled = useSyncExternalStore(
+    subscribeToScroll,
+    () => globalThis.window.scrollY >= 80,
+    () => false,
+  );
 
   // The group whose section crosses the middle of the viewport carries the marker
   const [activeGroup, setActiveGroup] = useState(menuData[0].id);
@@ -75,10 +72,19 @@ const Header = () => {
       .map((id) => document.getElementById(id))
       .filter((element): element is HTMLElement => element !== null);
     if (sections.length === 0) return;
+    // Callbacks only carry the entries that changed, so keep the state of all
+    // sections and pick the topmost one inside the band
+    const inBand = new Map<string, boolean>();
     const observer = new IntersectionObserver(
       (entries) => {
-        const visible = entries.find((entry) => entry.isIntersecting);
-        if (visible) setActiveGroup(groupOfSection.get(visible.target.id) ?? menuData[0].id);
+        entries.forEach((entry) => inBand.set(entry.target.id, entry.isIntersecting));
+        const current = sections.find((section) => inBand.get(section.id));
+        if (current) {
+          setActiveGroup(groupOfSection.get(current.id) ?? menuData[0].id);
+        } else if (sections[0].getBoundingClientRect().top > globalThis.window.innerHeight / 2) {
+          // above the first section (the hero)
+          setActiveGroup(menuData[0].id);
+        }
       },
       { rootMargin: "-45% 0px -50% 0px" },
     );
@@ -98,7 +104,7 @@ const Header = () => {
           data-testid="nav-link-home"
           className="mr-auto flex min-h-11 items-center gap-2.5 pr-2.5 font-mono text-sm font-medium lg:mr-0"
         >
-          <TraceGlyph />
+          {glyph}
           cretara.dev
         </Link>
 

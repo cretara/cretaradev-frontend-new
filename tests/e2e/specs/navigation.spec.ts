@@ -1,4 +1,5 @@
 import { expect, test } from "../fixtures/test";
+import menuData from "@/components/Header/menuData";
 import { HomePagePO } from "../pages/HomePagePO";
 
 const sectionIds = [
@@ -29,6 +30,14 @@ const DESKTOP_VIEWPORT = { width: 1440, height: 900 };
 const MOBILE_VIEWPORT = { width: 390, height: 844 };
 
 test.describe("Navigation", () => {
+  test("every menu entry points at a section that exists", async ({ page }) => {
+    const home = new HomePagePO(page);
+    await home.gotoHome();
+    const ids = menuData.flatMap((group) => [group, ...(group.submenu ?? [])]).map((item) => item.path?.split("#")[1] ?? "");
+    const present = await Promise.all(ids.map((id) => page.locator(`#${id}`).count()));
+    expect(present.every((count) => count === 1)).toBe(true);
+  });
+
   test("unknown route returns 404", async ({ request }) => {
     // Direct request: a browser navigation would log the 404 as a console error
     const response = await request.get("/this-route-does-not-exist");
