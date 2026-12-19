@@ -4,4 +4,4 @@ export interface Menu {
   path?: string;
   newTab: boolean;
   submenu?: Menu[];
-};
+}

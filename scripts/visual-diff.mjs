@@ -20,7 +20,7 @@ const VIEWPORTS = {
   desktop: { width: 1440, height: 900 },
   mobile: { width: 390, height: 844 },
 };
-// Per-pixel colour distance (sum of channel deltas) above which a pixel counts as changed.
+// Per-pixel color distance (sum of channel deltas) above which a pixel counts as changed.
 const PIXEL_THRESHOLD = 30;
 
 const FREEZE_CSS = `
@@ -146,7 +146,7 @@ async function diffInBrowser(page, pngA, pngB) {
   );
 }
 
-const toDataUrl = (buffer) => `data:image/png;base64,${buffer.toString("base64")}`;
+const toDataUrl = (buffer) => `data:image/png;base64,${buffer.toString()}`;
 
 function renderReport(results) {
   const rows = results

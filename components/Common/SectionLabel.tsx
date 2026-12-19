@@ -2,7 +2,7 @@ type SectionLabelProps = {
   /** Two-digit section number, shown as §01 */
   index: string;
   label: string;
-  /** "start" fills the node with the trace colour (the hero), "live" makes it glow */
+  /** "start" fills the node with the trace color (the hero), "live" makes it glow */
   tone?: "default" | "start" | "live";
 };
 

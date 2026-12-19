@@ -26,9 +26,9 @@ const About = () => {
         <h2 className="mt-4 text-headline">Built for reliability, from the server room up.</h2>
         <p className="mt-6 text-body text-muted">
           I build scalable web and mobile applications with Java and Spring
-          Boot, Angular, React and AWS. I spent over a decade on Italian
-          public-sector systems, mainly for the Abruzzo and Veneto Regions, and
-          my system administration background helps me deliver reliable and
+          Boot, Angular, React and AWS. I spent over a decade on
+          public-sector and large business systems.
+          My system administration background helps me deliver reliable and
           secure services.
         </p>
       </div>

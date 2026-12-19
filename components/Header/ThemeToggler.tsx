@@ -3,25 +3,6 @@ import { useSyncExternalStore } from "react";
 
 const noopSubscribe = () => () => {};
 
-export function getPrefersColorScheme(): "dark" | "light" | "no-preference" {
-  if (
-    globalThis.window === undefined ||
-    typeof globalThis.matchMedia !== "function"
-  ) {
-    return "no-preference";
-  }
-
-  const darkSchemeMediaQuery = globalThis.matchMedia(
-    "(prefers-color-scheme: dark)",
-  );
-  if (darkSchemeMediaQuery.matches) return "dark";
-  const lightSchemeMediaQuery = globalThis.matchMedia(
-    "(prefers-color-scheme: light)",
-  );
-  if (lightSchemeMediaQuery.matches) return "light";
-  return "no-preference";
-}
-
 const ThemeToggler = () => {
   const { theme, setTheme, resolvedTheme } = useTheme();
   // true only after hydration; false on server and first client render

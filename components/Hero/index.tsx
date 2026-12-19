@@ -20,12 +20,12 @@ const Hero = () => (
       tone="start"
     />
     <h1 className="mt-6 max-w-6xl text-display">
-      Nineteen years of systems that ministries, regions and BMW{" "}
-      <span className="text-signal">run on.</span>
+      More than nineteen years of designing and building large scale business systems for public
+        and large scale business private organizations-
     </h1>
     <p className="mt-7 max-w-2xl text-xl leading-8 text-muted">
       I build scalable web and mobile applications with Java and Spring Boot,
-      Angular, React and AWS, today as tech lead for the Italian Ministry of
+      Angular, React, Python and AWS, today as tech lead in projects for the Italian Ministry of
       Enterprises and Made in Italy.
     </p>
     <div className="mt-9 flex flex-wrap items-center gap-3">
@@ -64,7 +64,7 @@ const Hero = () => (
       <CareerSignal />
     </figure>
 
-    {/* Hairlines between the cells are the dl's own colour showing through gap-px */}
+    {/* Hairlines between the cells are the dl's own color showing through gap-px */}
     <dl className="mt-14 grid grid-cols-2 gap-px border-y border-line bg-line lg:grid-cols-4">
       {readout.map((item, index) => (
         <div

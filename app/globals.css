@@ -97,6 +97,13 @@
 }
 
 @layer base {
+  /* Defaults so the properties resolve statically; next/font (app/layout.tsx)
+     sets the real values on <html> and, being unlayered, overrides these */
+  :root {
+    --font-geist: ui-sans-serif;
+    --font-geist-mono: ui-monospace;
+  }
+
   *,
   ::after,
   ::before,
@@ -144,7 +151,7 @@
 
   /* §0n labels, dates, captions */
   .label-mono {
-    font-family: var(--font-mono), serif;
+    font-family: var(--font-mono), monospace;
     font-size: 0.75rem;
     line-height: 1rem;
     letter-spacing: 0.08em;
