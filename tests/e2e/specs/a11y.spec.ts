@@ -1,81 +1,82 @@
-import AxeBuilder from "@axe-core/playwright";
-import { expect, type Page, test } from "../fixtures/test";
-import { HomePagePO } from "../pages/HomePagePO";
-import { AboutPagePO } from "../pages/AboutPagePO";
-
-function scan(page: Page): ReturnType<AxeBuilder["analyze"]> {
-  return new AxeBuilder({ page })
-    .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
-    .analyze();
-}
+import {expect, test} from "../fixtures/test";
+import {HomePagePO} from "../pages/HomePagePO";
+import {AboutPagePO} from "../pages/AboutPagePO";
+import {scan} from "@/tests/e2e/fixtures/a11y";
 
 test.describe("Accessibility", () => {
-  test("homepage has no WCAG A/AA violations", async ({ page }) => {
-    const home = new HomePagePO(page);
-    await home.gotoHome();
-    await home.header.waitThemeToggleReady(); // wait placeholder -> button swap
+    test("homepage has no WCAG A/AA violations", async ({page}) => {
+        const home = new HomePagePO(page);
+        await home.gotoHome();
+        await home.header.waitThemeToggleReady(); // wait placeholder -> button swap
 
-    const results = await scan(page);
-    expect(results.violations).toEqual([]);
-  });
+        const results = await scan(page);
+        expect(results.violations).toEqual([]);
+    });
 
-  test("homepage has no WCAG A/AA violations in dark theme", async ({ page }) => {
-    const home = new HomePagePO(page);
-    await home.gotoHome();
-    await home.header.toggleTheme();
-    await expect(page.locator("html")).toHaveClass(/\bdark\b/);
-    // Colours transition over ~300ms; scanning mid-transition yields false contrast failures
-    // (a cancelled/replaced animation rejects `finished`, which also means it is done)
-    await page.evaluate(() =>
-      Promise.all(document.getAnimations().map((a) => a.finished.catch(() => undefined))),
-    );
+    test("homepage has no WCAG A/AA violations in dark theme", async ({page}) => {
+        const home = new HomePagePO(page);
+        await home.gotoHome();
+        await home.header.toggleTheme();
+        await expect(page.locator("html")).toHaveClass(/\bdark\b/);
+        // Colors transition briefly after the toggle; scanning mid-transition yields false
+        // contrast failures. Only CSS transitions are awaited: the page also runs an infinite
+        // "now" ping and a scroll-linked spine, whose `finished` never settles.
+        // (a canceled/replaced transition rejects `finished`, which also means it is done)
+        await page.evaluate(() =>
+            Promise.all(
+                document
+                    .getAnimations()
+                    .filter((animation) => animation instanceof CSSTransition)
+                    .map((cssTransition) => cssTransition.finished.catch(() => undefined)),
+            ),
+        );
 
-    const results = await scan(page);
-    expect(results.violations).toEqual([]);
-  });
+        const results = await scan(page);
+        expect(results.violations).toEqual([]);
+    });
 
-  test("about route has no WCAG A/AA violations", async ({ page }) => {
-    const about = new AboutPagePO(page);
-    await about.gotoAbout();
-    await about.expectAboutContentVisible();
+    test("about route has no WCAG A/AA violations", async ({page}) => {
+        const about = new AboutPagePO(page);
+        await about.gotoAbout();
+        await about.expectAboutContentVisible();
 
-    const results = await scan(page);
-    expect(results.violations).toEqual([]);
-  });
+        const results = await scan(page);
+        expect(results.violations).toEqual([]);
+    });
 
-  test("header, footer and h1 are present", async ({ page }) => {
-    const home = new HomePagePO(page);
-    await home.gotoHome();
+    test("header, footer and h1 are present", async ({page}) => {
+        const home = new HomePagePO(page);
+        await home.gotoHome();
 
-    await expect(page.locator("header")).toBeVisible();
-    await expect(page.locator("footer")).toBeVisible();
-    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-  });
+        await expect(page.locator("header")).toBeVisible();
+        await expect(page.locator("footer")).toBeVisible();
+        await expect(page.getByRole("heading", {level: 1})).toBeVisible();
+    });
 
-  test("theme toggle is operable with the keyboard", async ({ page }) => {
-    const home = new HomePagePO(page);
-    await home.gotoHome();
+    test("theme toggle is operable with the keyboard", async ({page}) => {
+        const home = new HomePagePO(page);
+        await home.gotoHome();
 
-    const html = page.locator("html");
-    const before = (await html.getAttribute("class")) ?? "";
+        const html = page.locator("html");
+        const before = (await html.getAttribute("class")) ?? "";
 
-    await home.header.themeToggle.focus();
-    await expect(home.header.themeToggle).toBeFocused();
-    await page.keyboard.press("Enter");
+        await home.header.themeToggle.focus();
+        await expect(home.header.themeToggle).toBeFocused();
+        await page.keyboard.press("Enter");
 
-    await expect.poll(async () => (await html.getAttribute("class")) ?? "").not.toBe(before);
-  });
+        await expect.poll(async () => (await html.getAttribute("class")) ?? "").not.toBe(before);
+    });
 
-  test("scroll-to-top is keyboard operable", async ({ page }) => {
-    const home = new HomePagePO(page);
-    await home.gotoHome();
-    await home.expectScrollToTopVisibleAfterScroll();
+    test("scroll-to-top is keyboard operable", async ({page}) => {
+        const home = new HomePagePO(page);
+        await home.gotoHome();
+        await home.expectScrollToTopVisibleAfterScroll();
 
-    const button = page.getByTestId("scroll-to-top");
-    await button.focus();
-    await expect(button).toBeFocused();
-    await page.keyboard.press("Enter");
+        const button = page.getByTestId("scroll-to-top");
+        await button.focus();
+        await expect(button).toBeFocused();
+        await page.keyboard.press("Enter");
 
-    await expect.poll(() => page.evaluate(() => window.scrollY)).toBeLessThan(5);
-  });
+        await expect.poll(() => page.evaluate(() => window.scrollY)).toBeLessThan(5);
+    });
 });

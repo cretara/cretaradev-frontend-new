@@ -1,5 +1,5 @@
 import { expect, Page } from "@playwright/test";
-import { experiences } from "../../../components/Experience/data";
+import { experiences } from "@/components/Experience/data";
 
 // Expected content comes from the same data module the component renders,
 // so editing the experience entries does not require editing these tests.

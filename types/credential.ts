@@ -3,5 +3,5 @@ export interface Credential {
     description: string;
     linkHref: string;
     iconSrc: string;
-    date?: string;
+    date: string;
 }

@@ -10,6 +10,9 @@ export type NavSection =
   | "education"
   | "contact";
 
+/** Desktop pill links: the logo (home) and the five nav groups */
+export type NavGroup = "home" | "profile" | "work" | "expertise" | "learning" | "contact";
+
 export class HeaderPO {
   readonly navbarToggle: Locator;
   readonly mobileMenu: Locator;
@@ -21,8 +24,8 @@ export class HeaderPO {
     this.themeToggle = page.getByTestId("theme-toggle");
   }
 
-  async navigateDesktopTo(section: NavSection) {
-    await this.page.getByTestId(`nav-link-${section}`).click();
+  async navigateDesktopTo(group: NavGroup) {
+    await this.page.getByTestId(`nav-link-${group}`).click();
   }
 
   async openMobileMenu() {

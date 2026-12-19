@@ -1,81 +1,61 @@
+import SectionLabel from "@/components/Common/SectionLabel";
 import { experiences } from "@/components/Experience/data";
 
 const Experience = () => {
-
   return (
-    <section id="experience" className="py-16 md:py-20 lg:py-28">
-      <div className="container">
-        <div className="-mx-4 flex flex-wrap">
-          <div className="w-full px-4">
-            <div className="mx-auto mb-12 max-w-127.5 text-center lg:mb-20">
-              <h2 className="mb-4 text-3xl font-bold text-black dark:text-white sm:text-4xl md:text-[40px]">
-                Professional Experience
-              </h2>
-              <p className="text-base font-medium leading-relaxed text-body-color">
-                Over 19 years of progressive experience in software development,
-                from junior developer to tech lead and architect.
+    <section id="experience" className="pt-40">
+      <SectionLabel index="02" label="Work" />
+      <h2 className="mt-4 max-w-4xl text-headline">
+        {experiences.length} roles, one direction: up the stack.
+      </h2>
+      <p className="mt-6 max-w-2xl text-body text-muted">
+        Over 19 years of progressive experience in software development, from
+        junior developer to tech lead and architect.
+      </p>
+
+      {/* Each role is a node on the page spine; the first (current) one is live */}
+      <ol className="mt-14 border-t border-line">
+        {experiences.map((entry, index) => {
+          const current = index === 0;
+          return (
+            <li
+              key={`${entry.year}-${entry.company}`}
+              data-testid="experience-item"
+              className="relative grid gap-4 border-b border-line py-7 lg:grid-cols-[12.5rem_minmax(0,1fr)_21.25rem] lg:gap-10"
+            >
+              <span aria-hidden="true" className={`node top-9.5 ${current ? "node-live" : ""}`} />
+              <p
+                data-testid="experience-year"
+                className={`font-mono text-sm leading-5 ${current ? "text-signal" : "text-muted"}`}
+              >
+                {entry.year}
               </p>
-            </div>
-          </div>
-        </div>
-
-        <div className="-mx-4 flex flex-wrap">
-          <div className="w-full px-4">
-            <div className="relative">
-              {/* Timeline line */}
-              <div className="absolute left-4 top-0 h-full w-0.5 bg-primary md:left-1/2 md:-translate-x-0.5"></div>
-
-              {experiences?.map((singleExperience, index) => (
-                <div
-                  key={`${singleExperience.year}-${singleExperience.company}`}
-                  className={`wow fadeInUp relative mb-12 flex items-center ${index % 2 === 0 ? "md:flex-row" : "md:flex-row-reverse"
-                    }`}
-                  data-wow-delay=".1s" data-testid="experience-item"
-                >
-                  {/* Timeline dot */}
-                  <div className="absolute left-0 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-primary md:left-1/2 md:-translate-x-1/2">
-                    <div className="h-3 w-3 rounded-full bg-white"></div>
-                  </div>
-
-                  {/* Content */}
-                  <div
-                    className={`w-full pl-12 md:w-1/2 md:pl-0 ${index % 2 === 0 ? "md:pr-8" : "md:pl-8"}`}
+              <div>
+                <h3 data-testid="experience-title" className="text-xl font-semibold">
+                  {entry.title}
+                </h3>
+                <p data-testid="experience-company" className="mt-1 text-sm leading-6 text-muted">
+                  {entry.company}
+                </p>
+                <p data-testid="experience-description" className="mt-3 max-w-2xl leading-relaxed text-ink-soft">
+                  {entry.description}
+                </p>
+              </div>
+              <ul className="flex flex-wrap content-start gap-2">
+                {entry.technologies.map((technology) => (
+                  <li
+                    key={technology}
+                    data-testid="experience-tech"
+                    className="rounded-full border border-line-strong px-2.5 py-1 font-mono text-xs text-muted"
                   >
-                    <div className="rounded-md bg-white p-6 shadow-two dark:bg-gray-800 dark:shadow-three">
-                      <span data-testid="experience-year" className="mb-2 inline-block rounded bg-primary px-3 py-1 text-sm font-medium text-white">
-                        {singleExperience.year}
-                      </span>
-                      <h3 data-testid="experience-title" className="mb-2 text-xl font-bold text-black dark:text-white">
-                        {singleExperience.title}
-                      </h3>
-                      <h4 data-testid="experience-company"
-                        className="mb-4 inline-block rounded-md border border-primary/30 bg-gray-100 px-3 py-1 text-lg font-semibold text-gray-900 dark:border-primary/40 dark:bg-gray-700 dark:text-white"
-                      >
-                        {singleExperience.company}
-                      </h4>
-                      <p data-testid="experience-description" className="mb-4 text-base font-medium leading-relaxed text-body-color">
-                        {singleExperience.description}
-                      </p>
-                      <div className="flex flex-wrap gap-2">
-                        {singleExperience.technologies.map(
-                          (singleTechnology) => (
-                            <span
-                              key={singleTechnology} data-testid="experience-tech"
-                              className="rounded bg-gray-100 px-2 py-1 text-xs font-medium text-gray-800 dark:bg-gray-800 dark:text-gray-200"
-                            >
-                              {singleTechnology}
-                            </span>
-                          ),
-                        )}
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </div>
+                    {technology}
+                  </li>
+                ))}
+              </ul>
+            </li>
+          );
+        })}
+      </ol>
     </section>
   );
 };
