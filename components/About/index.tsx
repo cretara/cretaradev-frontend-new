@@ -1,3 +1,4 @@
+import Image from "next/image";
 import SectionLabel from "@/components/Common/SectionLabel";
 
 const highlights = [
@@ -22,6 +23,14 @@ const About = () => {
   return (
     <section id="about" className="grid gap-10 pt-40 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
       <div>
+        <Image
+          src="/images/about/cretara-photo.png"
+          alt=""
+          data-testid="about-photo"
+          width={1013}
+          height={1000}
+          className="mb-8 h-32 w-32 rounded-full border border-line-strong object-cover object-top"
+        />
         <SectionLabel index="01" label="Profile" />
         <h2 className="mt-4 text-headline">Built for reliability, from the server room up.</h2>
         <p className="mt-6 text-body text-muted">
