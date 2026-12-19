@@ -79,3 +79,9 @@ export const credentials: Credential[] = [
         date: "Nov 2025",
     },
 ];
+
+export const CREDENTIALS_SECTION_INDEX = "05";
+export const CREDENTIALS_SECTION_LABEL = "Credentials";
+
+/** Training badge titles end with this; the list shows them without it */
+export const BADGE_SUFFIX = " - Training Badge";

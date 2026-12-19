@@ -1,45 +1,8 @@
 "use client";
-import { useCallback, useEffect, useState } from "react";
+import { scrollToTop, useScrolledPastThreshold } from "@/components/ScrollToTop/ScrollToTop.utils";
 
-export default function ScrollToTop() {
-  const [isVisible, setIsVisible] = useState(false);
-
-  const scrollToTop = useCallback(() => {
-    if (typeof document !== "undefined") {
-      document.documentElement.scrollTo({
-        top: 0,
-        behavior: "smooth",
-      });
-    }
-  }, []);
-
-  useEffect(() => {
-    let timeoutId: ReturnType<typeof setTimeout> | undefined;
-
-    const toggleVisibility = () => {
-      if (globalThis.window !== undefined) {
-        const scrolled =
-          document.documentElement.scrollTop || document.body.scrollTop;
-        setIsVisible(scrolled > 300);
-      }
-    };
-
-    const handleScroll = () => {
-      clearTimeout(timeoutId);
-      timeoutId = setTimeout(toggleVisibility, 10);
-    };
-
-    if (globalThis.window !== undefined) {
-      toggleVisibility();
-
-      window.addEventListener("scroll", handleScroll, { passive: true });
-
-      return () => {
-        window.removeEventListener("scroll", handleScroll);
-        clearTimeout(timeoutId);
-      };
-    }
-  }, []);
+const ScrollToTop = () => {
+  const isVisible = useScrolledPastThreshold();
 
   return (
     <div className="fixed right-6 bottom-6 z-40">
@@ -58,4 +21,6 @@ export default function ScrollToTop() {
       )}
     </div>
   );
-}
+};
+
+export default ScrollToTop;

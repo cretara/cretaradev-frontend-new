@@ -1,16 +1,12 @@
+import { nodeTone } from "@/components/Common/SectionLabel.constants";
+
 type SectionLabelProps = {
   /** Two-digit section number, shown as §01 */
   index: string;
   label: string;
   /** "start" fills the node with the trace color (the hero), "live" makes it glow */
-  tone?: "default" | "start" | "live";
+  tone?: keyof typeof nodeTone;
 };
-
-const nodeTone = {
-  default: "",
-  start: "node-start",
-  live: "node-live",
-} as const;
 
 /**
  * The section's kicker: §0n, a short rule and its name, with a node on the

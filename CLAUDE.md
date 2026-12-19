@@ -30,15 +30,17 @@ npx playwright test --project=chromium-desktop   # one project only
 Next.js App Router portfolio site for `cretara.dev`. React 19, TypeScript, `next-themes`, Vercel Analytics, Tailwind CSS v4.
 
 - `app/layout.tsx` is the global shell: wraps every route with `Providers`, `Header`, `Footer`, `ScrollToTop`.
-- `app/page.tsx` renders the homepage through `components/Body`, which assembles landing sections in order: hero (`components/Hero`: `CareerSignal` SVG + `data.ts` milestones), `About`, `Experience`, `Skills` (client `SkillsExplorer` with level filter), `Projects`, `Credentials`, `Education`, `Contact`. Check `components/Body` for the authoritative order.
-- Navigation is single-page anchor-based. `components/Header/menuData.tsx` defines menu entries — they must stay aligned with the section `id` values in the rendered components.
+- `app/page.tsx` renders the homepage through `components/Body`, which assembles landing sections in order: hero (`components/Hero`: `CareerSignal` SVG + milestones in `CareerSignal.constants.ts`), `About`, `Experience`, `Skills` (client `SkillsExplorer` with level filter), `Projects`, `Credentials`, `Education`, `Contact`. Check `components/Body` for the authoritative order.
+- Navigation is single-page anchor-based. `components/Header/Header.constants.ts` (`menuData`) defines menu entries — they must stay aligned with the section `id` values in the rendered components.
 - Content is local/static:
   - `app/constants/skill-categories.ts` — structured skills data (level name + years, taken from the CV).
-  - `components/{Experience,Projects,Education,Contact,Credentials,Hero}/data.ts` hold each section's typed content. No API layer. Reshape entries → update matching interfaces in `types/`.
+  - `components/{Experience,Projects,Education,Contact,Credentials}/{Component}.constants.ts` hold each section's typed content. No API layer. Reshape entries → update matching interfaces in `types/`.
 - `app/about/page.tsx` is a separate route and is NOT the source of the homepage About section (homepage uses `components/About/index.tsx`).
 - Vercel Analytics mounted in both `app/layout.tsx` and `app/page.tsx` — check for duplication before adding more.
 
 ## Conventions
+
+- **A component file holds only the component** (rule: `.claude/rules/component-file-structure.md`, enforced by the `PostToolUse` hook `.claude/hooks/check-component-structure.mjs`). Constants/content go in `{Component}.constants.ts`, helpers and hooks in `{Component}.utils.ts`, interfaces in `types/`, shared hooks in `lib/`. One component per `.tsx` file.
 
 - Import via the `@/` alias from repo root (`tsconfig.json` maps `@/*` → `./*`). Use it instead of long relative paths.
 - Server/client boundaries: interactive pieces (`Header`, `ScrollToTop`) are `"use client"` (`ThemeToggler` runs client-side because `Header` imports it); content sections stay server components.

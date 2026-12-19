@@ -1,12 +1,17 @@
 import Link from "next/link";
 import SectionLabel from "@/components/Common/SectionLabel";
-import { contactLinks } from "@/components/Contact/data";
+import {
+  CONTACT_SECTION_INDEX,
+  CONTACT_SECTION_LABEL,
+  contactLinks,
+} from "@/components/Contact/Contact.constants";
+import { getContactButtonClass } from "@/components/Contact/Contact.utils";
 import { toTestId } from "@/lib/testId";
 
 const Contact = () => {
   return (
     <section id="contact" className="pt-40 pb-30">
-      <SectionLabel index="07" label="Contact" />
+      <SectionLabel index={CONTACT_SECTION_INDEX} label={CONTACT_SECTION_LABEL} />
       <h2 className="mt-4 max-w-5xl text-closing">Let’s build something that lasts.</h2>
       <p className="mt-6 max-w-2xl text-xl leading-8 text-muted">
         I&apos;m always interested in discussing new opportunities, innovative
@@ -20,7 +25,7 @@ const Contact = () => {
               data-testid={`contact-link-${toTestId(link.name)}`}
               target="_blank"
               rel="noopener noreferrer"
-              className={index === 0 ? "btn-solid" : "btn-ghost"}
+              className={getContactButtonClass(index)}
             >
               {link.name}
               <span aria-hidden="true">↗</span>

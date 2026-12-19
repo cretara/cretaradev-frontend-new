@@ -1,4 +1,4 @@
-import { roles } from "@/components/Hero/RoleTypewriter";
+import { roles } from "@/components/Hero/RoleTypewriter.constants";
 import { expect, test } from "../fixtures/test";
 import { HomePagePO } from "../pages/HomePagePO";
 

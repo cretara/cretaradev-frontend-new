@@ -1,11 +1,11 @@
-import { Menu } from "@/types/menu";
+import type { Menu } from "@/types/menu";
 
 /**
  * Five nav groups. Each group links to its first section; `submenu` lists every
  * section id it covers (the mobile sheet shows them all, the desktop pill marks
  * the group whose section is on screen). Paths must match the section ids.
  */
-const menuData: Menu[] = [
+export const menuData: Menu[] = [
   {
     id: 1,
     title: "Profile",
@@ -52,4 +52,8 @@ const menuData: Menu[] = [
   },
 ];
 
-export default menuData;
+/** Scroll distance after which the header pill lifts off the page */
+export const HEADER_LIFT_OFFSET_PX = 80;
+
+/** A thin band across the middle of the viewport: the section inside it is the current one */
+export const SCROLL_SPY_ROOT_MARGIN = "-45% 0px -50% 0px";

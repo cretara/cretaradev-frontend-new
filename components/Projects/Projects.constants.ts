@@ -56,3 +56,6 @@ export const projects: Project[] = [
     technologies: ["Linux", "Apache", "PHP", "MySQL", "Moodle"],
   },
 ];
+
+export const PROJECTS_SECTION_INDEX = "04";
+export const PROJECTS_SECTION_LABEL = "Projects";

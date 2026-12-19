@@ -3,5 +3,18 @@
     "allow": [
       "Bash(npx playwright *)"
     ]
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/check-component-structure.mjs\""
+          }
+        ]
+      }
+    ]
   }
 }

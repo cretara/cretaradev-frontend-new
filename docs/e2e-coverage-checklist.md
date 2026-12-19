@@ -8,14 +8,14 @@ Projects: `chromium-desktop`, `chromium-mobile`, `firefox-desktop`, `webkit-desk
 
 - [x] Smoke render with header, footer, hero, all primary sections, and footer social links (`href`, `target`, `rel`).
 - [x] Desktop anchor navigation for all eight menu entries (asserts URL hash and section in viewport).
-- [x] Experience section: every entry renders its year, title, company, description and technologies, checked against `components/Experience/data.ts`.
+- [x] Experience section: every entry renders its year, title, company, description and technologies, checked against `components/Experience/Experience.constants.ts`.
 - [x] Mobile anchor navigation for all eight sections (asserts URL hash and section in viewport).
 - [x] Mobile menu closes after a link click and on Escape (focus returns to the toggle).
 - [x] Every menu entry (groups and sub-items) points at exactly one existing section id.
 - [x] Theme toggle switches `html` between `light` and `dark` classes, and back (OS scheme pinned to light).
 - [x] Theme choice persists across reload (storageKey `cretaradev-theme`).
 - [x] Skills: every category and every skill with its level and years, checked against `skill-categories.ts`.
-- [x] Projects, Education, Contact: content checked against each `data.ts`; external links have `target=_blank` + `rel=noopener`.
+- [x] Projects, Education, Contact: content checked against each `{Component}.constants.ts`; external links have `target=_blank` + `rel=noopener`.
 - [x] Credentials: section visible, >= 1 card, every external link has `target=_blank` + `rel=noopener`.
 - [x] Accessibility: axe scan (tags `wcag2a`, `wcag2aa`, `wcag21aa`) with zero violations in light and dark themes (menu closed), scanned with `reducedMotion: "reduce"` so infinite decorative animations can't flake the contrast checks.
 - [x] Unknown route returns 404.

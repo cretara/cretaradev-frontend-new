@@ -1,9 +1,9 @@
-import { useId } from "react";
+import { useSvgId } from "@/lib/useSvgId";
 
 /** The cretara.dev mark: a short rising trace (server component, passed to Header) */
 const TraceGlyph = () => {
-  // useId makes the gradient id unique per instance, so a second glyph can't capture the first's fill
-  const gradientId = `glyph-trace-${useId().replaceAll(/\W/g, "")}`;
+  // A per-instance id, so a second glyph can't capture the first's fill
+  const gradientId = useSvgId("glyph-trace");
   return (
     <svg width="22" height="14" viewBox="0 0 22 14" fill="none" aria-hidden="true">
       <path

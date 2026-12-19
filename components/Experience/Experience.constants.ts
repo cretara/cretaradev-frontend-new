@@ -192,3 +192,6 @@ export const experiences: Exp[] = [
     technologies: [],
   },
 ];
+
+export const EXPERIENCE_SECTION_INDEX = "02";
+export const EXPERIENCE_SECTION_LABEL = "Work";

@@ -1,0 +1,88 @@
+import { useEffect, useState, useSyncExternalStore } from "react";
+import {
+  HEADER_LIFT_OFFSET_PX,
+  menuData,
+  SCROLL_SPY_ROOT_MARGIN,
+} from "@/components/Header/Header.constants";
+
+/** section id -> id of the nav group that covers it */
+export const groupOfSection = new Map(
+  menuData.flatMap((group) =>
+    (group.submenu ?? []).map((item) => [item.path?.split("#")[1] ?? "", group.id] as const),
+  ),
+);
+
+const defaultGroupId = menuData[0].id;
+
+const subscribeToScroll = (onChange: () => void) => {
+  globalThis.window.addEventListener("scroll", onChange, { passive: true });
+  return () => globalThis.window.removeEventListener("scroll", onChange);
+};
+
+/** True once the page has scrolled past the lift offset; false on the server */
+export const useScrolled = () =>
+  useSyncExternalStore(
+    subscribeToScroll,
+    () => globalThis.window.scrollY >= HEADER_LIFT_OFFSET_PX,
+    () => false,
+  );
+
+/** Calls `onEscape` when Escape is pressed while `active` */
+export const useEscapeKey = (active: boolean, onEscape: () => void) => {
+  useEffect(() => {
+    if (!active) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") onEscape();
+    };
+    globalThis.window.addEventListener("keydown", onKeyDown);
+    return () => globalThis.window.removeEventListener("keydown", onKeyDown);
+  }, [active, onEscape]);
+};
+
+/** While `locked`, the page behind the menu neither scrolls nor takes focus */
+export const useLockPageBehind = (locked: boolean) => {
+  useEffect(() => {
+    if (!locked) return;
+    const behind = document.querySelectorAll("main, footer");
+    const root = document.documentElement;
+    const previousOverflow = root.style.overflow;
+    root.style.overflow = "hidden";
+    behind.forEach((element) => element.setAttribute("inert", ""));
+    return () => {
+      root.style.overflow = previousOverflow;
+      behind.forEach((element) => element.removeAttribute("inert"));
+    };
+  }, [locked]);
+};
+
+/** The id of the nav group whose section crosses the middle of the viewport */
+export const useActiveGroup = () => {
+  const [activeGroup, setActiveGroup] = useState(defaultGroupId);
+
+  useEffect(() => {
+    const sections = [...groupOfSection.keys()]
+      .map((id) => document.getElementById(id))
+      .filter((element): element is HTMLElement => element !== null);
+    if (sections.length === 0) return;
+    // Callbacks only carry the entries that changed, so keep the state of all
+    // sections and pick the topmost one inside the band
+    const inBand = new Map<string, boolean>();
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => inBand.set(entry.target.id, entry.isIntersecting));
+        const current = sections.find((section) => inBand.get(section.id));
+        if (current) {
+          setActiveGroup(groupOfSection.get(current.id) ?? defaultGroupId);
+        } else if (sections[0].getBoundingClientRect().top > globalThis.window.innerHeight / 2) {
+          // above the first section (the hero)
+          setActiveGroup(defaultGroupId);
+        }
+      },
+      { rootMargin: SCROLL_SPY_ROOT_MARGIN },
+    );
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, []);
+
+  return activeGroup;
+};

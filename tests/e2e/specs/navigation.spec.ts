@@ -1,5 +1,5 @@
 import { expect, test } from "../fixtures/test";
-import menuData from "@/components/Header/menuData";
+import { menuData } from "@/components/Header/Header.constants";
 import { HomePagePO } from "../pages/HomePagePO";
 
 const sectionIds = [
