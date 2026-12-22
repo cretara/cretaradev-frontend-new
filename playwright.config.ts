@@ -10,7 +10,7 @@ export default defineConfig({
   retries: process.env.CI ? 2 : 0,
   // A test that only passes on retry is reported as a failure in CI, not hidden
   failOnFlakyTests: !!process.env.CI,
-  workers: process.env.CI ? 2 : undefined,
+  workers: process.env.CI ? 4 : undefined,
   timeout: 30_000,
   expect: {
     timeout: 7_000,
