@@ -20,6 +20,9 @@ const Hero = () => (
         <Image
           {...PROFILE_PHOTO}
           alt={PROFILE_PHOTO.alt}
+          sizes="(max-width: 600px) 33vw, 200px"
+          loading="eager"
+          fetchPriority="high"
           data-testid="hero-photo"
           className="mb-6 aspect-square h-auto w-full max-w-50 rounded-full border border-line-strong object-cover object-top"
           width={PROFILE_PHOTO.width}

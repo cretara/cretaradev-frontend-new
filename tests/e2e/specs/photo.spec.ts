@@ -29,4 +29,10 @@ test.describe("Profile photo", () => {
     await expect(page.getByTestId("hero-photo")).toHaveAttribute("alt", /Cretara/);
     await expect(page.getByTestId("about-photo")).toHaveAttribute("alt", "");
   });
+
+  test("photos ask for a file that matches their rendered size", async ({ page }) => {
+    await expect(page.getByTestId("hero-photo")).toHaveAttribute("sizes", "(max-width: 600px) 33vw, 200px");
+    await expect(page.getByTestId("hero-photo")).toHaveAttribute("fetchpriority", "high");
+    await expect(page.getByTestId("about-photo")).toHaveAttribute("sizes", "128px");
+  });
 });
