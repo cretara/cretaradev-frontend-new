@@ -40,6 +40,17 @@ test.describe("Hero role typewriter", () => {
     await expect(text).toHaveText("Tech Lead", { useInnerText: true, timeout: 8000 });
   });
 
+  test("pausing mid-word shows the whole current role", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await new HomePagePO(page).gotoHome();
+    const text = page.getByTestId("role-typewriter");
+    await expect(text).not.toHaveText("", { useInnerText: true });
+
+    await page.getByTestId("role-typewriter-toggle").click();
+
+    await expect(text).toHaveText(new RegExp(`^(${roles.join("|")})$`), { useInnerText: true, timeout: 1000 });
+  });
+
   test("the pause button freezes the animation and play resumes it", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "no-preference" });
     await new HomePagePO(page).gotoHome();

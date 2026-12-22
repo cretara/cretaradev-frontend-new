@@ -38,6 +38,19 @@ test.describe("Navigation", () => {
     expect(present.every((count) => count === 1)).toBe(true);
   });
 
+  test("jumping back to the top moves the nav marker back to the first group", async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await new HomePagePO(page).gotoHome();
+    const nav = page.locator("header");
+    const current = nav.locator('[aria-current="true"]').first();
+
+    await page.evaluate(() => document.getElementById("contact")?.scrollIntoView({ behavior: "instant" }));
+    await expect(current).toHaveText("Contact");
+
+    await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+    await expect(current).toHaveText("Profile");
+  });
+
   test("unknown route returns 404", async ({ request }) => {
     // Direct request: a browser navigation would log the 404 as a console error
     const response = await request.get("/this-route-does-not-exist");

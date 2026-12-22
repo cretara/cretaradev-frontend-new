@@ -39,9 +39,19 @@ export const usePrefersReducedMotion = () =>
     () => false,
   );
 
-/** The role being typed, as the part of it typed so far; frozen while `paused` */
+/**
+ * The role being typed, as the part of it typed so far. While `paused` it snaps
+ * to the whole role, so a half-typed word never stays on screen.
+ */
 export const useTypewriter = (paused: boolean) => {
   const [state, setState] = useState<TypewriterState>({ roleIndex: 0, length: 0, deleting: false });
+
+  const role = roles[state.roleIndex];
+  // Adjusted during render: the next frame already shows the whole role, and
+  // resuming holds it, then erases, without jumping back to the partial word
+  if (paused && (state.length < role.length || state.deleting)) {
+    setState({ roleIndex: state.roleIndex, length: role.length, deleting: false });
+  }
 
   useEffect(() => {
     if (paused) return;
@@ -50,5 +60,5 @@ export const useTypewriter = (paused: boolean) => {
     return () => window.clearTimeout(timer);
   }, [paused, state]);
 
-  return roles[state.roleIndex].slice(0, state.length);
+  return role.slice(0, state.length);
 };
