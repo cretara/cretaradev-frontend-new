@@ -6,7 +6,6 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { Providers } from "@/app/providers";
 import ScrollToTop from "@/components/ScrollToTop";
-import TraceGlyph from "@/components/Header/TraceGlyph";
 import { Analytics } from "@vercel/analytics/next";
 
 const geist = Geist({
@@ -44,7 +43,7 @@ export default function RootLayout({
       </head>
       <body className="min-h-screen bg-ground font-sans text-ink antialiased">
         <Providers>
-          <Header glyph={<TraceGlyph />} />
+          <Header />
           {children}
           <Footer />
           <ScrollToTop />

@@ -17,11 +17,14 @@ export class HeaderPO {
   readonly navbarToggle: Locator;
   readonly mobileMenu: Locator;
   readonly themeToggle: Locator;
+  /** The home link's logo; the variant of the other theme is hidden, so it has no role */
+  readonly logo: Locator;
 
   constructor(private readonly page: Page) {
     this.navbarToggle = page.getByTestId("navbar-toggle");
     this.mobileMenu = page.getByTestId("navbar-menu");
     this.themeToggle = page.getByTestId("theme-toggle");
+    this.logo = page.getByTestId("nav-link-home").getByRole("img", { name: "cretara.dev" });
   }
 
   async navigateDesktopTo(group: NavGroup) {

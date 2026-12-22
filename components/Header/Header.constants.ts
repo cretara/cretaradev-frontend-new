@@ -52,6 +52,15 @@ export const menuData: Menu[] = [
   },
 ];
 
+/**
+ * One logo per theme, each with its own intrinsic size. CSS picks the visible one,
+ * so the server markup is right before the theme is known on the client.
+ */
+export const LOGOS = [
+  { src: "/images/logo-light.png", width: 224, height: 47, className: "dark:hidden" },
+  { src: "/images/logo-dark.png", width: 224, height: 56, className: "hidden dark:block" },
+];
+
 /** Scroll distance after which the header pill lifts off the page */
 export const HEADER_LIFT_OFFSET_PX = 80;
 

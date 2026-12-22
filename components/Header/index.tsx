@@ -1,10 +1,12 @@
 "use client";
+import Image from "next/image";
 import Link from "next/link";
-import { useCallback, useRef, useState, type ReactNode } from "react";
+import { useCallback, useRef, useState } from "react";
 import DesktopNav from "@/components/Header/DesktopNav";
 import MenuToggle from "@/components/Header/MenuToggle";
 import MobileMenu from "@/components/Header/MobileMenu";
 import ThemeToggler from "@/components/Header/ThemeToggler";
+import { LOGOS } from "@/components/Header/Header.constants";
 import {
   useActiveGroup,
   useCloseOnDesktop,
@@ -14,9 +16,7 @@ import {
   useScrolled,
 } from "@/components/Header/Header.utils";
 
-type HeaderProps = { glyph: ReactNode };
-
-const Header = ({ glyph }: HeaderProps) => {
+const Header = () => {
   const [navbarOpen, setNavbarOpen] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const activeGroup = useActiveGroup();
@@ -49,10 +49,11 @@ const Header = ({ glyph }: HeaderProps) => {
         <Link
           href="/#home"
           data-testid="nav-link-home"
-          className="mr-auto flex min-h-11 items-center gap-2.5 pr-2.5 font-mono text-sm font-medium lg:mr-0"
+          className="mr-auto flex min-h-11 items-center pr-2.5 lg:mr-0"
         >
-          {glyph}
-          cretara.dev
+          {LOGOS.map(({ className, ...logo }) => (
+            <Image key={logo.src} {...logo} alt="cretara.dev" fetchPriority="high" className={`h-8 w-auto sm:h-9 ${className}`} />
+          ))}
         </Link>
 
         <DesktopNav activeGroup={activeGroup} />
