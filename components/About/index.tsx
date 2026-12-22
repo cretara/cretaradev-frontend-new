@@ -11,6 +11,7 @@ const About = () => {
         <Image
           {...PROFILE_PHOTO}
           alt=""
+          sizes="128px"
           data-testid="about-photo"
           className="mb-8 h-32 w-32 rounded-full border border-line-strong object-cover object-top"
         />

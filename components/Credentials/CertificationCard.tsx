@@ -25,6 +25,7 @@ const CertificationCard = ({ credential, position }: CertificationCardProps) => 
       data-testid={`credential-link-${toTestId(credential.title)}`}
       target="_blank"
       rel="noopener noreferrer"
+      aria-label={`View credential: ${credential.title}`}
       className="btn-ghost mt-6 min-h-11 px-5 text-sm"
     >
       View credential<span aria-hidden="true">↗</span>
