@@ -12,6 +12,7 @@ import path from "node:path";
 import { createRequire } from "node:module";
 
 const projectDir = process.env.CLAUDE_PROJECT_DIR ?? process.cwd();
+/** @type {typeof import("typescript")} */
 const ts = createRequire(path.join(projectDir, "package.json"))("typescript");
 
 const isComponentFile = (file) => {
@@ -42,7 +43,7 @@ const unwrap = (node) => {
 };
 
 const check = (file) => {
-  const source = readFileSync(path.resolve(projectDir, file), "utf8");
+  const source = readFileSync(path.resolve(projectDir, file), { encoding: "utf8" });
   const sf = ts.createSourceFile(file, source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
   const problems = [];
   const components = [];
@@ -74,7 +75,9 @@ const check = (file) => {
         report(statement, `function ${name ?? "(anonymous)"}: move it to {Component}.utils.ts`);
       }
     } else if (ts.isVariableStatement(statement)) {
-      for (const declaration of statement.declarationList.declarations) {
+      /** @type {import("typescript").NodeArray<import("typescript").VariableDeclaration>} */
+      const declarations = statement.declarationList.declarations;
+      for (const declaration of declarations) {
         const name = ts.isIdentifier(declaration.name) ? declaration.name.text : undefined;
         if (startsUppercase(name) && isFunctionLike(unwrap(declaration.initializer))) {
           components.push(declaration);
