@@ -21,7 +21,7 @@ const Hero = () => (
           {...PROFILE_PHOTO}
           alt={PROFILE_PHOTO.alt}
           data-testid="hero-photo"
-          className="mb-6 h-50 w-50 rounded-full border border-line-strong object-cover object-top"
+          className="mb-6 aspect-square h-auto w-full max-w-50 rounded-full border border-line-strong object-cover object-top"
           width={PROFILE_PHOTO.width}
           height={PROFILE_PHOTO.height}
         />

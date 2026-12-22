@@ -8,6 +8,7 @@ export const HERO_INTRO =
 
 export const YEARS_OF_EXPERIENCE = "19+";
 
-/** A 44px tap target around a 28px profile icon */
 export const SOCIAL_LINK_CLASS =
   "flex h-11 w-11 items-center justify-center text-muted transition-colors hover:text-ink";
+
+export const PROJECTS_COUNT= "100+" as const;

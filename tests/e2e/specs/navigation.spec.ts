@@ -107,4 +107,18 @@ test.describe("Navigation", () => {
     await home.header.expectMobileMenuClosed();
     await expect(home.header.navbarToggle).toBeFocused();
   });
+
+  test("closing the menu keeps inert on elements that already had it", async ({ page }) => {
+    await page.setViewportSize(MOBILE_VIEWPORT);
+    const home = new HomePagePO(page);
+    await home.gotoHome();
+    await page.locator("footer").evaluate((footer) => footer.setAttribute("inert", ""));
+
+    await home.header.openMobileMenu();
+    await page.keyboard.press("Escape");
+    await home.header.expectMobileMenuClosed();
+
+    await expect(page.locator("footer")).toHaveAttribute("inert", "");
+    await expect(page.locator("main")).not.toHaveAttribute("inert");
+  });
 });

@@ -57,7 +57,8 @@ export const useCloseOnDesktop = (active: boolean, onDesktop: () => void) => {
 export const useLockPageBehind = (locked: boolean) => {
   useEffect(() => {
     if (!locked) return;
-    const behind = document.querySelectorAll("main, footer");
+    // Only the elements that are not inert yet, so unlocking leaves the others as they were
+    const behind = document.querySelectorAll("main:not([inert]), footer:not([inert])");
     const root = document.documentElement;
     const previousOverflow = root.style.overflow;
     root.style.overflow = "hidden";
