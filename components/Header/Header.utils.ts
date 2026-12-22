@@ -1,5 +1,6 @@
 import { useEffect, useState, useSyncExternalStore } from "react";
 import {
+  DESKTOP_MEDIA_QUERY,
   HEADER_LIFT_OFFSET_PX,
   menuData,
   SCROLL_SPY_ROOT_MARGIN,
@@ -37,6 +38,19 @@ export const useEscapeKey = (active: boolean, onEscape: () => void) => {
     globalThis.window.addEventListener("keydown", onKeyDown);
     return () => globalThis.window.removeEventListener("keydown", onKeyDown);
   }, [active, onEscape]);
+};
+
+/** While `active`, calls `onDesktop` when the viewport widens to the desktop layout */
+export const useCloseOnDesktop = (active: boolean, onDesktop: () => void) => {
+  useEffect(() => {
+    if (!active) return;
+    const query = globalThis.window.matchMedia(DESKTOP_MEDIA_QUERY);
+    const onChange = () => {
+      if (query.matches) onDesktop();
+    };
+    query.addEventListener("change", onChange);
+    return () => query.removeEventListener("change", onChange);
+  }, [active, onDesktop]);
 };
 
 /** While `locked`, the page behind the menu neither scrolls nor takes focus */

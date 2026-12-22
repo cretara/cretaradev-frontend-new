@@ -13,14 +13,42 @@ test.describe("Hero role typewriter", () => {
     await page.emulateMedia({ reducedMotion: "no-preference" });
     await new HomePagePO(page).gotoHome();
     const text = page.getByTestId("role-typewriter");
-    await expect(text).toHaveText("AI Engineer", { timeout: 5000 });
-    await expect(text).toHaveText("Tech Lead", { timeout: 8000 });
-    await expect(text).toHaveText("Cloud Architect", { timeout: 8000 });
+    await expect(text).toHaveText("AI Engineer", { useInnerText: true, timeout: 5000 });
+    await expect(text).toHaveText("Tech Lead", { useInnerText: true, timeout: 8000 });
+    await expect(text).toHaveText("Cloud Architect", { useInnerText: true, timeout: 8000 });
   });
 
   test("shows all roles statically with reduced motion", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await new HomePagePO(page).gotoHome();
-    await expect(page.getByTestId("role-typewriter")).toHaveText(roles.join(" · "));
+    await expect(page.getByTestId("role-typewriter")).toHaveText(roles.join(" · "), { useInnerText: true });
+    await expect(page.getByTestId("role-typewriter-toggle")).toBeHidden();
+  });
+
+  test("the pause button freezes the animation and play resumes it", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await new HomePagePO(page).gotoHome();
+    const text = page.getByTestId("role-typewriter");
+    await expect(text).toHaveText("AI Engineer", { useInnerText: true, timeout: 5000 });
+
+    await page.getByRole("button", { name: "Pause role animation" }).click();
+    const frozen = await text.innerText();
+    await page.waitForTimeout(2000);
+    await expect(text).toHaveText(frozen, { useInnerText: true, timeout: 100 });
+
+    await page.getByRole("button", { name: "Play role animation" }).click();
+    await expect(text).toHaveText("Tech Lead", { useInnerText: true, timeout: 8000 });
+  });
+});
+
+test.describe("Hero role typewriter before hydration", () => {
+  test.use({ javaScriptEnabled: false });
+
+  test("reduced motion gets the static list on first paint", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/");
+    await expect(page.getByTestId("role-typewriter")).toHaveText(roles.join(" · "), {
+      useInnerText: true,
+    });
   });
 });

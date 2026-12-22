@@ -5,8 +5,13 @@ import DesktopNav from "@/components/Header/DesktopNav";
 import MenuToggle from "@/components/Header/MenuToggle";
 import MobileMenu from "@/components/Header/MobileMenu";
 import ThemeToggler from "@/components/Header/ThemeToggler";
-import { useActiveGroup, useEscapeKey, useLockPageBehind, useScrolled } from "@/components/Header/Header.utils";
-import { useMounted } from "@/lib/useMounted";
+import {
+  useActiveGroup,
+  useCloseOnDesktop,
+  useEscapeKey,
+  useLockPageBehind,
+  useScrolled,
+} from "@/components/Header/Header.utils";
 
 type HeaderProps = { glyph: ReactNode };
 
@@ -14,17 +19,16 @@ const Header = ({ glyph }: HeaderProps) => {
   const [navbarOpen, setNavbarOpen] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const activeGroup = useActiveGroup();
-  const mounted = useMounted();
-  const scrolled = useScrolled();
-  // The `mounted &&` gate keeps the first client render identical to the server's
-  const lifted = mounted && scrolled;
+  const lifted = useScrolled();
 
-  // Escape closes the open mobile menu and returns focus to its toggle
+  const close = useCallback(() => setNavbarOpen(false), []);
+  // Escape and sheet links close the menu and return focus to its toggle
   const closeAndRefocus = useCallback(() => {
     setNavbarOpen(false);
     toggleRef.current?.focus();
   }, []);
   useEscapeKey(navbarOpen, closeAndRefocus);
+  useCloseOnDesktop(navbarOpen, close);
   useLockPageBehind(navbarOpen);
 
   return (
@@ -56,7 +60,7 @@ const Header = ({ glyph }: HeaderProps) => {
         <MenuToggle buttonRef={toggleRef} open={navbarOpen} onToggle={() => setNavbarOpen(!navbarOpen)} />
       </div>
 
-      <MobileMenu open={navbarOpen} activeGroup={activeGroup} onNavigate={() => setNavbarOpen(false)} />
+      <MobileMenu open={navbarOpen} activeGroup={activeGroup} onNavigate={closeAndRefocus} />
     </header>
   );
 };

@@ -82,4 +82,29 @@ test.describe("Navigation", () => {
     await home.header.expectMobileMenuClosed();
     await expect(home.header.navbarToggle).toBeFocused();
   });
+
+  test("widening past lg with the menu open releases the page", async ({ page }) => {
+    await page.setViewportSize(MOBILE_VIEWPORT);
+    const home = new HomePagePO(page);
+    await home.gotoHome();
+    await home.header.openMobileMenu();
+
+    await page.setViewportSize({ width: 1280, height: 800 });
+
+    await expect(home.header.navbarToggle).toHaveAttribute("aria-expanded", "false");
+    await expect(page.locator("main")).not.toHaveAttribute("inert");
+    await expect(page.locator("footer")).not.toHaveAttribute("inert");
+    await expect(page.locator("html")).not.toHaveCSS("overflow", "hidden");
+  });
+
+  test("following a menu link closes the menu and refocuses the toggle", async ({ page }) => {
+    await page.setViewportSize(MOBILE_VIEWPORT);
+    const home = new HomePagePO(page);
+    await home.gotoHome();
+
+    await home.header.navigateMobileTo("about");
+
+    await home.header.expectMobileMenuClosed();
+    await expect(home.header.navbarToggle).toBeFocused();
+  });
 });

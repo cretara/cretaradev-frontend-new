@@ -37,6 +37,11 @@ export default function RootLayout({
       lang="en"
       className={`${geist.variable} ${geistMono.variable}`}
     >
+      <head title="Cretara.dev - Tech Lead, Architect & Full-Stack Engineer">
+        {/* The site has its own dark theme. Without this, Dark Reader rewrites the SVGs before hydration */}
+        <meta name="darkreader-lock" />
+        <title>Cretara.dev - Tech Lead, Cloud Architect, and Full-Stack Engineer</title>
+      </head>
       <body className="min-h-screen bg-ground font-sans text-ink antialiased">
         <Providers>
           <Header glyph={<TraceGlyph />} />

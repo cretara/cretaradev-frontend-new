@@ -57,3 +57,6 @@ export const HEADER_LIFT_OFFSET_PX = 80;
 
 /** A thin band across the middle of the viewport: the section inside it is the current one */
 export const SCROLL_SPY_ROOT_MARGIN = "-45% 0px -50% 0px";
+
+/** Tailwind's `lg` breakpoint, where the desktop nav replaces the mobile sheet */
+export const DESKTOP_MEDIA_QUERY = "(min-width: 64rem)";
