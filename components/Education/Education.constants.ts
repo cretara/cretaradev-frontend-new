@@ -42,3 +42,6 @@ export const learningTopics = [
     ],
   },
 ];
+
+export const EDUCATION_SECTION_INDEX = "06";
+export const EDUCATION_SECTION_LABEL = "Education";

@@ -40,7 +40,7 @@ const isAllowedConsoleError = (
   isAllowedResourceUrl(msg.location().url, appOrigin);
 
 /**
- * Extends the base test with a console.error / pageerror trap. Any uncaught
+ * Extends the base test with a console error / pageerror trap. Any uncaught
  * page error or console error not on the allowlist fails the test at teardown.
  */
 export const test = base.extend<{ errorGuard: void }>({

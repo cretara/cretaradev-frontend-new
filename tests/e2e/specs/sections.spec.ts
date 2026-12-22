@@ -1,6 +1,6 @@
-import { contactLinks } from "@/components/Contact/data";
-import { degree, learningTopics } from "@/components/Education/data";
-import { projects } from "@/components/Projects/data";
+import { contactLinks } from "@/components/Contact/Contact.constants";
+import { degree, learningTopics } from "@/components/Education/Education.constants";
+import { projects } from "@/components/Projects/Projects.constants";
 import { toTestId } from "@/lib/testId";
 import { expect, test } from "../fixtures/test";
 import { HomePagePO } from "../pages/HomePagePO";
