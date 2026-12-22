@@ -25,18 +25,39 @@ test.describe("Hero role typewriter", () => {
     await expect(page.getByTestId("role-typewriter-toggle")).toBeHidden();
   });
 
+  test("hovering the heading freezes the typing until the pointer leaves", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await new HomePagePO(page).gotoHome();
+    const text = page.getByTestId("role-typewriter");
+    await expect(text).toHaveText("AI Engineer", { useInnerText: true, timeout: 5000 });
+
+    await text.hover();
+    const frozen = await text.innerText();
+    await page.waitForTimeout(2000);
+    await expect(text).toHaveText(frozen, { useInnerText: true, timeout: 100 });
+
+    await page.mouse.move(0, 0);
+    await expect(text).toHaveText("Tech Lead", { useInnerText: true, timeout: 8000 });
+  });
+
   test("the pause button freezes the animation and play resumes it", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "no-preference" });
     await new HomePagePO(page).gotoHome();
     const text = page.getByTestId("role-typewriter");
     await expect(text).toHaveText("AI Engineer", { useInnerText: true, timeout: 5000 });
 
-    await page.getByRole("button", { name: "Pause role animation" }).click();
+    // The name stays the same; aria-pressed alone carries the state
+    const toggle = page.getByRole("button", { name: "Pause hero animations" });
+    await expect(toggle).toHaveAttribute("aria-pressed", "false");
+    await toggle.click();
+    await expect(toggle).toHaveAttribute("aria-pressed", "true");
     const frozen = await text.innerText();
     await page.waitForTimeout(2000);
     await expect(text).toHaveText(frozen, { useInnerText: true, timeout: 100 });
+    await expect(page.locator(".ping")).toHaveCSS("animation-play-state", "paused");
 
-    await page.getByRole("button", { name: "Play role animation" }).click();
+    await toggle.click();
+    await expect(toggle).toHaveAttribute("aria-pressed", "false");
     await expect(text).toHaveText("Tech Lead", { useInnerText: true, timeout: 8000 });
   });
 });

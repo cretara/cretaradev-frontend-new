@@ -260,6 +260,11 @@
   .ping {
     animation: ping 2.4s ease-out infinite;
   }
+
+  /* The hero's pause button also stops the "NOW" marker */
+  #home:has(button[aria-pressed="true"]) .ping {
+    animation-play-state: paused;
+  }
 }
 
 @keyframes spine-grow {

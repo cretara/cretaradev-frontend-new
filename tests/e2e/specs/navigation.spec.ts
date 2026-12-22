@@ -121,4 +121,33 @@ test.describe("Navigation", () => {
     await expect(page.locator("footer")).toHaveAttribute("inert", "");
     await expect(page.locator("main")).not.toHaveAttribute("inert");
   });
+
+  test("the open mobile menu is a modal dialog with focus inside it", async ({ page }) => {
+    await page.setViewportSize(MOBILE_VIEWPORT);
+    const home = new HomePagePO(page);
+    await home.gotoHome();
+
+    await home.header.openMobileMenu();
+
+    await expect(page.getByRole("dialog", { name: "Menu" })).toHaveAttribute("aria-modal", "true");
+    await expect(page.getByTestId("mobile-nav-link-home")).toBeFocused();
+  });
+
+  test("content mounted while the menu is open is locked too", async ({ page }) => {
+    await page.setViewportSize(MOBILE_VIEWPORT);
+    const home = new HomePagePO(page);
+    await home.gotoHome();
+    await home.header.openMobileMenu();
+
+    await page.evaluate(() => {
+      const late = document.createElement("main");
+      late.id = "late-content";
+      document.body.append(late);
+    });
+    const late = page.locator("#late-content");
+    await expect(late).toHaveAttribute("inert", "");
+
+    await page.keyboard.press("Escape");
+    await expect(late).not.toHaveAttribute("inert");
+  });
 });

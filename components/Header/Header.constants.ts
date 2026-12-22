@@ -60,3 +60,8 @@ export const SCROLL_SPY_ROOT_MARGIN = "-45% 0px -50% 0px";
 
 /** Tailwind's `lg` breakpoint, where the desktop nav replaces the mobile sheet */
 export const DESKTOP_MEDIA_QUERY = "(min-width: 64rem)";
+
+/** Everything behind the open menu sheet that could still take focus */
+export const BEHIND_MENU_SELECTOR = 'main, footer, [data-testid="scroll-to-top"]';
+
+export const SHEET_FIRST_LINK_SELECTOR = "#navbarCollapse a";

@@ -14,5 +14,4 @@ export const HOLD_MS = 1400;
 export const GAP_MS = 350;
 
 export const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
-export const PAUSE_LABEL = "Pause role animation";
-export const PLAY_LABEL = "Play role animation";
+export const PAUSE_LABEL = "Pause hero animations";

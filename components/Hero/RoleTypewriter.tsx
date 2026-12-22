@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { PAUSE_LABEL, PLAY_LABEL, roles } from "@/components/Hero/RoleTypewriter.constants";
+import { PAUSE_LABEL, roles } from "@/components/Hero/RoleTypewriter.constants";
 import { usePrefersReducedMotion, useTypewriter } from "@/components/Hero/RoleTypewriter.utils";
 
 /**
@@ -12,21 +12,30 @@ import { usePrefersReducedMotion, useTypewriter } from "@/components/Hero/RoleTy
  */
 const RoleTypewriter = () => {
   const [paused, setPaused] = useState(false);
+  const [hovered, setHovered] = useState(false);
   const reduced = usePrefersReducedMotion();
-  const typed = useTypewriter(paused || reduced);
+  const still = paused || hovered;
+  const typed = useTypewriter(still || reduced);
 
   return (
     <div className="mt-6">
       <h1 className="max-w-6xl text-display">
         <span className="sr-only">{roles.join(", ")}</span>
-        <span aria-hidden="true" data-testid="role-typewriter" className="block min-h-[2em] sm:min-h-[1em]">
+        <span
+          aria-hidden="true"
+          data-testid="role-typewriter"
+          className="block min-h-[2em] sm:min-h-[1em]"
+          // Mouse only: a tap would leave the text frozen until the next tap elsewhere
+          onPointerEnter={(event) => setHovered(event.pointerType === "mouse")}
+          onPointerLeave={() => setHovered(false)}
+        >
           <span className="hidden motion-reduce:inline">{roles.join(" · ")}</span>
           {!reduced && (
             <span className="motion-reduce:hidden">
               {typed}
               <span
                 className={`ml-1 inline-block h-[0.85em] w-[0.08em] translate-y-[0.08em] bg-current ${
-                  paused ? "" : "animate-pulse"
+                  still ? "" : "animate-pulse"
                 }`}
               />
             </span>
@@ -37,7 +46,8 @@ const RoleTypewriter = () => {
         type="button"
         onClick={() => setPaused(!paused)}
         data-testid="role-typewriter-toggle"
-        aria-label={paused ? PLAY_LABEL : PAUSE_LABEL}
+        aria-label={PAUSE_LABEL}
+        aria-pressed={paused}
         className="mt-3 flex size-11 cursor-pointer items-center justify-center rounded-full border border-line-strong text-muted hover:border-probe hover:text-ink motion-reduce:hidden"
       >
         <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">

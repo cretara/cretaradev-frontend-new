@@ -9,6 +9,7 @@ import {
   useActiveGroup,
   useCloseOnDesktop,
   useEscapeKey,
+  useFocusSheet,
   useLockPageBehind,
   useScrolled,
 } from "@/components/Header/Header.utils";
@@ -30,9 +31,16 @@ const Header = ({ glyph }: HeaderProps) => {
   useEscapeKey(navbarOpen, closeAndRefocus);
   useCloseOnDesktop(navbarOpen, close);
   useLockPageBehind(navbarOpen);
+  useFocusSheet(navbarOpen);
 
   return (
-    <header className="sticky top-0 z-50 flex justify-center px-4 pt-4">
+    // While the sheet is open the header, toggle included, is a modal dialog
+    <header
+      role={navbarOpen ? "dialog" : undefined}
+      aria-modal={navbarOpen || undefined}
+      aria-label={navbarOpen ? "Menu" : undefined}
+      className="sticky top-0 z-50 flex justify-center px-4 pt-4"
+    >
       <div
         className={`relative z-10 flex w-full items-center gap-1.5 rounded-full border border-line bg-nav py-1.5 pr-1.5 pl-4 backdrop-blur-xl transition-shadow duration-300 lg:w-auto ${
           lifted ? "shadow-float" : ""

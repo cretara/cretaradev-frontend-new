@@ -1,9 +1,11 @@
 import { useEffect, useState, useSyncExternalStore } from "react";
 import {
+  BEHIND_MENU_SELECTOR,
   DESKTOP_MEDIA_QUERY,
   HEADER_LIFT_OFFSET_PX,
   menuData,
   SCROLL_SPY_ROOT_MARGIN,
+  SHEET_FIRST_LINK_SELECTOR,
 } from "@/components/Header/Header.constants";
 
 /** section id -> id of the nav group that covers it */
@@ -57,17 +59,35 @@ export const useCloseOnDesktop = (active: boolean, onDesktop: () => void) => {
 export const useLockPageBehind = (locked: boolean) => {
   useEffect(() => {
     if (!locked) return;
-    // Only the elements that are not inert yet, so unlocking leaves the others as they were
-    const behind = document.querySelectorAll("main:not([inert]), footer:not([inert])");
+    // Only what this locks is unlocked, so elements that were inert already stay so
+    const behind = new Set<Element>();
+    const lock = () => {
+      for (const element of document.querySelectorAll(BEHIND_MENU_SELECTOR)) {
+        if (element.hasAttribute("inert")) continue;
+        element.setAttribute("inert", "");
+        behind.add(element);
+      }
+    };
     const root = document.documentElement;
     const previousOverflow = root.style.overflow;
     root.style.overflow = "hidden";
-    behind.forEach((element) => element.setAttribute("inert", ""));
+    lock();
+    // Content can mount while the menu is open, e.g. on back/forward navigation
+    const observer = new MutationObserver(lock);
+    observer.observe(document.body, { childList: true, subtree: true });
     return () => {
+      observer.disconnect();
       root.style.overflow = previousOverflow;
       behind.forEach((element) => element.removeAttribute("inert"));
     };
   }, [locked]);
+};
+
+/** Moves focus into the menu sheet when it opens */
+export const useFocusSheet = (open: boolean) => {
+  useEffect(() => {
+    if (open) document.querySelector<HTMLElement>(SHEET_FIRST_LINK_SELECTOR)?.focus();
+  }, [open]);
 };
 
 /** The id of the nav group whose section crosses the middle of the viewport */
@@ -86,12 +106,8 @@ export const useActiveGroup = () => {
       (entries) => {
         entries.forEach((entry) => inBand.set(entry.target.id, entry.isIntersecting));
         const current = sections.find((section) => inBand.get(section.id));
-        if (current) {
-          setActiveGroup(groupOfSection.get(current.id) ?? defaultGroupId);
-        } else if (sections[0].getBoundingClientRect().top > globalThis.window.innerHeight / 2) {
-          // above the first section (the hero)
-          setActiveGroup(defaultGroupId);
-        }
+        // With no section in the band (a gap between two) the previous group stays
+        if (current) setActiveGroup(groupOfSection.get(current.id) ?? defaultGroupId);
       },
       { rootMargin: SCROLL_SPY_ROOT_MARGIN },
     );
