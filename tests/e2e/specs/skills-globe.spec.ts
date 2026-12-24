@@ -48,6 +48,41 @@ test.describe("Skills globe", () => {
     await globe.expectInFront(lastCategory.skills.map((skill) => toTestId(skill.name)));
   });
 
+  test("keeps the section heading", async ({ page }) => {
+    await new HomePagePO(page).gotoHome();
+
+    await expect(page.locator("#skills").getByRole("heading", { level: 2 })).toHaveText(
+      "Measured in years of works and experience.",
+    );
+  });
+
+  test("never reads the layout while turning", async ({ page }) => {
+    const home = new HomePagePO(page);
+    await home.gotoHome();
+    const globe = home.skills.globe;
+    await globe.reveal();
+    await globe.expectMoving();
+
+    expect(await globe.countLayoutReads()).toBe(0);
+  });
+
+  test("stops drawing while paused, and redraws after a resize", async ({ page }) => {
+    const home = new HomePagePO(page);
+    await home.gotoHome();
+    const globe = home.skills.globe;
+    await globe.reveal();
+    await globe.pause();
+    await globe.expectStill();
+
+    expect(await globe.countLabelWrites()).toBe(0);
+
+    const before = await globe.positions();
+    await page.setViewportSize({ width: 320, height: 720 });
+    // The reflow can scroll the globe away, and nothing is drawn off screen
+    await globe.reveal();
+    await expect.poll(() => globe.positions()).not.toBe(before);
+  });
+
   test("can be paused and resumed", async ({ page }) => {
     const home = new HomePagePO(page);
     await home.gotoHome();

@@ -8,6 +8,7 @@ const Skills = () => {
   return (
     <section id="skills" className="pt-40">
       <SectionLabel index={SKILLS_SECTION_INDEX} label={SKILLS_SECTION_LABEL} />
+      <h2 className="mt-4 max-w-4xl text-headline">Measured in years of works and experience.</h2>
       <p className="mt-6 max-w-2xl text-body text-muted">
         The technologies and methodologies I work with, with my level and years
         of experience in each.

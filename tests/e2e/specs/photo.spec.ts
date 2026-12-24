@@ -6,25 +6,21 @@ test.describe("Profile photo", () => {
     await new HomePagePO(page).gotoHome();
   });
 
-  for (const [id, section] of [
-    ["hero-photo", "#home"],
-  ] as const) {
-    test(`${id} loads and is rendered as a circle`, async ({ page }) => {
-      const photo = page.locator(section).getByTestId(id);
-      await photo.scrollIntoViewIfNeeded();
-      await expect(photo).toBeVisible();
-      await expect
-        .poll(() => photo.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0))
-        .toBe(true);
+  test("hero photo loads and is rendered as a circle", async ({ page }) => {
+    const photo = page.locator("#home").getByTestId("hero-photo");
+    await photo.scrollIntoViewIfNeeded();
+    await expect(photo).toBeVisible();
+    await expect
+      .poll(() => photo.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0))
+      .toBe(true);
 
-      const box = await photo.boundingBox();
-      expect(box?.width).toBeCloseTo(box?.height ?? 0, 0);
-      const radius = await photo.evaluate((el) => getComputedStyle(el).borderTopLeftRadius);
-      expect(parseFloat(radius)).toBeGreaterThanOrEqual((box?.width ?? 0) / 2);
-    });
-  }
+    const box = await photo.boundingBox();
+    expect(box?.width).toBeCloseTo(box?.height ?? 0, 0);
+    const radius = await photo.evaluate((el) => getComputedStyle(el).borderTopLeftRadius);
+    expect(parseFloat(radius)).toBeGreaterThanOrEqual((box?.width ?? 0) / 2);
+  });
 
-  test("hero photo has alt text and the about photo is decorative", async ({ page }) => {
+  test("hero photo has alt text", async ({ page }) => {
     await expect(page.getByTestId("hero-photo")).toHaveAttribute("alt", /Cretara/);
   });
 

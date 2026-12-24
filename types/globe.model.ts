@@ -16,3 +16,11 @@ export interface GlobeMotion {
   paused: boolean;
   reduced: boolean;
 }
+
+/** COBE colours for one theme */
+export interface GlobePalette {
+  dark: number;
+  mapBrightness: number;
+  baseColor: [number, number, number];
+  glowColor: [number, number, number];
+}

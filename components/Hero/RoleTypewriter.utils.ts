@@ -1,9 +1,8 @@
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useEffect, useState } from "react";
 import {
   DELETE_MS,
   GAP_MS,
   HOLD_MS,
-  REDUCED_MOTION_QUERY,
   roles,
   TYPE_MS,
 } from "@/components/Hero/RoleTypewriter.constants";
@@ -23,20 +22,6 @@ const getNextStep = ({ roleIndex, length, deleting }: TypewriterState) => {
   }
   return { delay: GAP_MS, next: { roleIndex: (roleIndex + 1) % roles.length, length, deleting: false } };
 };
-
-const subscribeToMotionPreference = (onChange: () => void) => {
-  const query = globalThis.window.matchMedia(REDUCED_MOTION_QUERY);
-  query.addEventListener("change", onChange);
-  return () => query.removeEventListener("change", onChange);
-};
-
-/** False on the server; CSS covers what a reduced-motion user sees until hydration */
-export const usePrefersReducedMotion = () =>
-  useSyncExternalStore(
-    subscribeToMotionPreference,
-    () => globalThis.window.matchMedia(REDUCED_MOTION_QUERY).matches,
-    () => false,
-  );
 
 /**
  * The role being typed, as the part of it typed so far. While `paused` it snaps
