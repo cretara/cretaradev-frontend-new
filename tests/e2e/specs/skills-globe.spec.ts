@@ -52,7 +52,7 @@ test.describe("Skills globe", () => {
     await new HomePagePO(page).gotoHome();
 
     await expect(page.locator("#skills").getByRole("heading", { level: 2 })).toHaveText(
-      "Measured in years of works and experience.",
+      "Measured in years of work and experience.",
     );
   });
 

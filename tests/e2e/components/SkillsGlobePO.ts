@@ -34,6 +34,12 @@ export class SkillsGlobePO {
     await expect(this.toggle).toHaveAttribute("aria-pressed", "true");
   }
 
+  /*
+   * The two counters below override DOM properties on the instances, so they only see
+   * direct reads of `layer.clientWidth` and `label.style`. If GlobeStage starts caching
+   * them or measures another way, update these or their tests will pass for nothing.
+   */
+
   /** How often the label layer is measured over a short watch */
   countLayoutReads() {
     return this.labelLayer.evaluate(async (stage, watch) => {
