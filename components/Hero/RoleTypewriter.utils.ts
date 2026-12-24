@@ -7,8 +7,7 @@ import {
   roles,
   TYPE_MS,
 } from "@/components/Hero/RoleTypewriter.constants";
-
-type TypewriterState = { roleIndex: number; length: number; deleting: boolean };
+import type { TypewriterState } from "@/types/typewriter.model";
 
 /** The next state of the typewriter and how long to wait before moving to it */
 const getNextStep = ({ roleIndex, length, deleting }: TypewriterState) => {

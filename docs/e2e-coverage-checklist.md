@@ -36,3 +36,13 @@ Projects: `chromium-desktop`, `chromium-mobile`, `firefox-desktop`, `webkit-desk
 ## Out of scope
 
 - Whether external project links still respond.
+
+## Skills globe (`skills-globe.spec.ts`)
+
+- [x] Loads only when on screen; placeholder keeps its size
+- [x] A label per skill, hidden from assistive technology
+- [x] Category buttons bring their skills to the front (mouse and keyboard)
+- [x] Pause/resume; still when off screen or with reduced motion
+- [x] Survives theme change and missing WebGL
+- [x] Globe and controls fit a 320px screen
+- [x] No WCAG A/AA violations in either theme (reduced motion)

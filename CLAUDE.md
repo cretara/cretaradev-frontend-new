@@ -40,7 +40,7 @@ Next.js App Router portfolio site for `cretara.dev`. React 19, TypeScript, `next
 
 ## Conventions
 
-- **A component file holds only the component** (rule: `.claude/rules/component-file-structure.md`, enforced by the `PostToolUse` hook `.claude/hooks/check-component-structure.mjs`). Constants/content go in `{Component}.constants.ts`, helpers and hooks in `{Component}.utils.ts`, interfaces in `types/`, shared hooks in `lib/`. One component per `.tsx` file.
+- **A component file holds only the component** (rule: `.claude/rules/component-file-structure.md`, enforced by the `PostToolUse` hook `.claude/hooks/check-component-structure.mjs`). Constants/content go in `{Component}.constants.ts`, helpers and hooks in `{Component}.utils.ts`, types, interfaces and enums in `types/*.model.ts` (rule: `.claude/rules/types-in-model-files.md`, same hook), shared hooks in `lib/`. One component per `.tsx` file.
 
 - Import via the `@/` alias from repo root (`tsconfig.json` maps `@/*` → `./*`). Use it instead of long relative paths.
 - Server/client boundaries: interactive pieces (`Header`, `ScrollToTop`) are `"use client"` (`ThemeToggler` runs client-side because `Header` imports it); content sections stay server components.
