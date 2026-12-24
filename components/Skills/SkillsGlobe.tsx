@@ -1,10 +1,10 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { usePrefersReducedMotion } from "@/components/Hero/RoleTypewriter.utils";
 import { GLOBE_CATEGORIES_LABEL, GLOBE_PAUSE_LABEL } from "@/components/Skills/SkillsGlobe.constants";
 import { buildGlobePoints, categoryLongitude, LazyGlobeStage, useOnScreen } from "@/components/Skills/SkillsGlobe.utils";
 import { toTestId } from "@/lib/testId";
+import { usePrefersReducedMotion } from "@/lib/usePrefersReducedMotion";
 import type { SkillCategory } from "@/types/skill-category";
 
 type SkillsGlobeProps = { categories: SkillCategory[] };

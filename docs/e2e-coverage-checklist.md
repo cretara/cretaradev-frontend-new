@@ -46,3 +46,4 @@ Projects: `chromium-desktop`, `chromium-mobile`, `firefox-desktop`, `webkit-desk
 - [x] Survives theme change and missing WebGL
 - [x] Globe and controls fit a 320px screen
 - [x] No WCAG A/AA violations in either theme (reduced motion)
+- [x] Section heading; no layout reads while turning; no drawing while paused, redraw after resize
