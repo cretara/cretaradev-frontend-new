@@ -15,7 +15,7 @@ Not allowed outside the component:
 | --- | --- |
 | constants, magic numbers, copy, config objects, content data | `{Component}.constants.ts` |
 | helper functions, hooks, derived-data builders, event logic | `{Component}.utils.ts` |
-| `interface`, shared `type`, `enum` | `types/*.ts` |
+| `interface`, shared `type`, `enum` | `types/*.model.ts` (see `types-in-model-files.md`) |
 | classes | `{Component}.utils.ts` |
 | a second component | its own `.tsx` file |
 

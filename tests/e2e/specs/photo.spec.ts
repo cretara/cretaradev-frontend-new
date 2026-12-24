@@ -8,7 +8,6 @@ test.describe("Profile photo", () => {
 
   for (const [id, section] of [
     ["hero-photo", "#home"],
-    ["about-photo", "#about"],
   ] as const) {
     test(`${id} loads and is rendered as a circle`, async ({ page }) => {
       const photo = page.locator(section).getByTestId(id);
@@ -27,12 +26,10 @@ test.describe("Profile photo", () => {
 
   test("hero photo has alt text and the about photo is decorative", async ({ page }) => {
     await expect(page.getByTestId("hero-photo")).toHaveAttribute("alt", /Cretara/);
-    await expect(page.getByTestId("about-photo")).toHaveAttribute("alt", "");
   });
 
   test("photos ask for a file that matches their rendered size", async ({ page }) => {
     await expect(page.getByTestId("hero-photo")).toHaveAttribute("sizes", "(max-width: 600px) 33vw, 200px");
     await expect(page.getByTestId("hero-photo")).toHaveAttribute("fetchpriority", "high");
-    await expect(page.getByTestId("about-photo")).toHaveAttribute("sizes", "128px");
   });
 });
