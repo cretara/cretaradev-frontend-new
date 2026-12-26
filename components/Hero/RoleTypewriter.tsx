@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import { PAUSE_LABEL, roles } from "@/components/Hero/RoleTypewriter.constants";
-import { usePrefersReducedMotion, useTypewriter } from "@/components/Hero/RoleTypewriter.utils";
+import { useTypewriter } from "@/components/Hero/RoleTypewriter.utils";
+import { usePrefersReducedMotion } from "@/lib/usePrefersReducedMotion";
 
 /**
  * The hero heading: types and erases each role in order, looping until paused.

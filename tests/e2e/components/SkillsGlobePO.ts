@@ -34,7 +34,53 @@ export class SkillsGlobePO {
     await expect(this.toggle).toHaveAttribute("aria-pressed", "true");
   }
 
-  private positions() {
+  /*
+   * The two counters below override DOM properties on the instances, so they only see
+   * direct reads of `layer.clientWidth` and `label.style`. If GlobeStage starts caching
+   * them or measures another way, update these or their tests will pass for nothing.
+   */
+
+  /** How often the label layer is measured over a short watch */
+  countLayoutReads() {
+    return this.labelLayer.evaluate(async (stage, watch) => {
+      const layer = stage.lastElementChild as HTMLElement;
+      const width = layer.clientWidth;
+      let reads = 0;
+      Object.defineProperty(layer, "clientWidth", {
+        configurable: true,
+        get: () => {
+          reads += 1;
+          return width;
+        },
+      });
+      await new Promise((resolve) => setTimeout(resolve, watch));
+      delete (layer as { clientWidth?: number }).clientWidth;
+      return reads;
+    }, WATCH_MS);
+  }
+
+  /** How often any label's style is assigned over a short watch, changed or not */
+  countLabelWrites() {
+    return this.labelLayer.evaluate(async (stage, watch) => {
+      let writes = 0;
+      const labels = Array.from(stage.lastElementChild!.children) as HTMLElement[];
+      labels.forEach((label) => {
+        const style = label.style;
+        Object.defineProperty(label, "style", {
+          configurable: true,
+          get: () => {
+            writes += 1;
+            return style;
+          },
+        });
+      });
+      await new Promise((resolve) => setTimeout(resolve, watch));
+      labels.forEach((label) => delete (label as { style?: unknown }).style);
+      return writes;
+    }, WATCH_MS);
+  }
+
+  positions() {
     return this.labels.evaluateAll((labels) => labels.map((label) => (label as HTMLElement).style.transform).join());
   }
 

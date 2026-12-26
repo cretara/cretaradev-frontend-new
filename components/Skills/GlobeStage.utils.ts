@@ -5,9 +5,16 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useTheme } from "next-themes";
 import { useEffect, useRef } from "react";
 import {
+  GLOBE_ENTRY,
+  GLOBE_ENTRY_START,
+  GLOBE_OPTIONS,
   GLOBE_PALETTES,
   LABEL_RADIUS,
+  MAP_SAMPLES,
+  MAX_PIXEL_RATIO,
   MIN_VISIBLE_DEPTH,
+  SMALL_MAP_SAMPLES,
+  SMALL_STAGE_PX,
   SPIN_SPEED,
   TURN_SECONDS,
 } from "@/components/Skills/SkillsGlobe.constants";
@@ -16,8 +23,7 @@ import type { GlobeMotion, GlobePoint } from "@/types/globe.model";
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 /** Moves each name to where its point is after turning the globe by `phi` */
-const placeLabels = (layer: HTMLElement, points: GlobePoint[], phi: number) => {
-  const radius = layer.clientWidth * LABEL_RADIUS;
+const placeLabels = (layer: HTMLElement, points: GlobePoint[], phi: number, radius: number) => {
   points.forEach(({ latitude, longitude }, index) => {
     const label = layer.children[index] as HTMLElement;
     const x = Math.cos(latitude) * Math.sin(longitude + phi) * radius;
@@ -36,6 +42,9 @@ export const useGlobe = ({ points, focus, onScreen, paused, reduced }: GlobeMoti
   const layer = useRef<HTMLDivElement>(null);
   const globe = useRef<Globe>(null);
   const rotation = useRef({ phi: 0 });
+  // Measured by the ResizeObserver, so drawing never reads the layout
+  const radius = useRef(0);
+  const stale = useRef(true);
   const { resolvedTheme } = useTheme();
 
   // COBE wraps the canvas in its own element, so React must not own the canvas
@@ -45,22 +54,22 @@ export const useGlobe = ({ points, focus, onScreen, paused, reduced }: GlobeMoti
     canvas.style.cssText = "width:100%;height:100%";
     element.append(canvas);
     const size = element.clientWidth;
+    radius.current = size * LABEL_RADIUS;
     const created = createGlobe(canvas, {
-      ...GLOBE_PALETTES.light,
+      ...GLOBE_OPTIONS,
+      // Read from the page, so a dark theme never gets a light first frame
+      ...GLOBE_PALETTES[document.documentElement.classList.contains("dark") ? "dark" : "light"],
       width: size,
       height: size,
-      devicePixelRatio: Math.min(window.devicePixelRatio, 2),
-      phi: 0,
-      theta: 0,
-      diffuse: 1.2,
-      mapSamples: 16000,
-      markerColor: [0.3, 0.45, 0.85],
-      markers: [],
+      devicePixelRatio: Math.min(window.devicePixelRatio, MAX_PIXEL_RATIO),
+      mapSamples: size < SMALL_STAGE_PX ? SMALL_MAP_SAMPLES : MAP_SAMPLES,
     });
     globe.current = created;
     const resize = new ResizeObserver(() => {
       const side = element.clientWidth; // the globe is square
       created.update({ width: side, height: side });
+      radius.current = side * LABEL_RADIUS;
+      stale.current = true;
     });
     resize.observe(element);
     return () => {
@@ -76,10 +85,15 @@ export const useGlobe = ({ points, focus, onScreen, paused, reduced }: GlobeMoti
 
   useEffect(() => {
     if (!onScreen) return;
+    let drawn: number | null = null;
     const draw = (_time: number, elapsed: number) => {
       if (focus === null && !paused && !reduced) rotation.current.phi += elapsed * SPIN_SPEED;
-      globe.current?.update({ phi: rotation.current.phi });
-      placeLabels(layer.current!, points, rotation.current.phi);
+      const { phi } = rotation.current;
+      if (phi === drawn && !stale.current) return;
+      drawn = phi;
+      stale.current = false;
+      globe.current?.update({ phi });
+      placeLabels(layer.current!, points, phi, radius.current);
     };
     gsap.ticker.add(draw);
     return () => gsap.ticker.remove(draw);
@@ -100,10 +114,8 @@ export const useGlobe = ({ points, focus, onScreen, paused, reduced }: GlobeMoti
     () => {
       if (reduced) return;
       void gsap.from(scope.current, {
-        autoAlpha: 0,
-        scale: 0.85,
-        duration: 0.8,
-        scrollTrigger: { trigger: scope.current, start: "top 90%", once: true },
+        ...GLOBE_ENTRY,
+        scrollTrigger: { trigger: scope.current, start: GLOBE_ENTRY_START, once: true },
       });
     },
     { scope, dependencies: [reduced] },

@@ -30,6 +30,7 @@ export const buildGlobePoints = (categories: SkillCategory[]): GlobePoint[] =>
  */
 export const useOnScreen = () => {
   const [state, setState] = useState({ onScreen: false, seen: false });
+  // Returning a cleanup from a ref callback needs React 19
   const ref = useCallback((element: Element | null) => {
     if (!element) return;
     const observer = new IntersectionObserver(([entry]) => {

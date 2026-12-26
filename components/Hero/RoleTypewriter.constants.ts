@@ -13,5 +13,4 @@ export const DELETE_MS = 45;
 export const HOLD_MS = 1400;
 export const GAP_MS = 350;
 
-export const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
 export const PAUSE_LABEL = "Pause hero animations";
